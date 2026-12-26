@@ -19,7 +19,13 @@ export function App({ result }: { result: Result }) {
   return (
     <main>
       {result.models.map((model, i) => (
-        <ModelResult key={i} model={model} result={result} id={`m${i}`}>
+        <ModelResult
+          key={i}
+          model={model}
+          result={result}
+          id={`m${i}`}
+          others={i === 0 ? result.models.slice(1) : []}
+        >
           {i === 0 && (
             <header>
               <p className="brand">toolverdict</p>
@@ -30,6 +36,7 @@ export function App({ result }: { result: Result }) {
                 </p>
               )}
               <h1>Did the new tool descriptions help?</h1>
+              {result.about && <p className="about">{result.about}</p>}
             </header>
           )}
         </ModelResult>
@@ -66,8 +73,14 @@ export function App({ result }: { result: Result }) {
   );
 }
 
-function ModelResult(props: { model: Model; result: Result; id: string; children: ReactNode }) {
-  const { model, result, id, children } = props;
+function ModelResult(props: {
+  model: Model;
+  result: Result;
+  id: string;
+  others: Model[];
+  children: ReactNode;
+}) {
+  const { model, result, id, others, children } = props;
   const worse = model.rows.filter((r) => r.diff < 0);
   return (
     <article aria-labelledby={id}>
@@ -80,11 +93,21 @@ function ModelResult(props: { model: Model; result: Result; id: string; children
           <div className="finding">
             <p>
               <Explanation model={model} result={result} />
+              {model.versions && <strong> {tokenChange(model.versions)}.</strong>}
             </p>
             <p>
               Model: <strong>{model.id}</strong>
               {model.errors > 0 &&
                 `. ${model.errors} ${model.errors === 1 ? "call" : "calls"} still without an answer because the provider failed. Run the experiment again to fill the gap.`}
+              {others.map((other, i) => (
+                <Fragment key={i}>
+                  <br />
+                  Also tested:{" "}
+                  <a href={`#m${i + 1}`}>
+                    {other.id}, {HEADLINES[other.verdict].toLowerCase()}
+                  </a>
+                </Fragment>
+              ))}
             </p>
           </div>
         </div>
@@ -371,6 +394,13 @@ function Margin({ model, repetitions }: { model: Model; repetitions: number }) {
   );
 }
 
+function tokenChange({ A, B }: Both<Totals>) {
+  const extra = Math.round((B.tokens / A.tokens - 1) * 100);
+  return !Number.isFinite(extra) || extra === 0
+    ? "Both versions used about the same tokens"
+    : `Version B used ${Math.abs(extra)}% ${extra > 0 ? "more" : "fewer"} tokens`;
+}
+
 function Comparison({ a, b }: { a: Totals; b: Totals }) {
   const relative = (x: number, y: number) => (x ? `${points(y / x - 1)}%` : "");
   const money = (n: number) => `$${n.toFixed(4)}`;
@@ -389,14 +419,9 @@ function Comparison({ a, b }: { a: Totals; b: Totals }) {
     ["Tokens", a.tokens.toLocaleString("en"), b.tokens.toLocaleString("en"), relative(a.tokens, b.tokens)],
     ["Median time", `${a.seconds.toFixed(2)} s`, `${b.seconds.toFixed(2)} s`, `${signed(b.seconds - a.seconds, 2)} s`],
   );
-  const extra = Math.round((b.tokens / a.tokens - 1) * 100);
   return (
     <section>
-      <h3>
-        {!Number.isFinite(extra) || extra === 0
-          ? "Both versions used about the same tokens"
-          : `Version B used ${Math.abs(extra)}% ${extra > 0 ? "more" : "fewer"} tokens`}
-      </h3>
+      <h3>{tokenChange({ A: a, B: b })}</h3>
       <dl className="bars">
         {VERSIONS.map((v) => {
           const { tokens } = v === "A" ? a : b;
