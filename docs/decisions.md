@@ -72,3 +72,20 @@
 - **Marcus:** approved the filesystem server and, after the correction below, the maintainers' rewrite as version B; asked for every decision to be documented, in English.
 - **AI:** measured the candidates, wrote the pilot tasks and built version B from the two releases.
 - **Where the AI got it wrong:** the comparison Marcus approved used filesystem 1.0.0, memory 1.0.0 and Todoist 11.0.0, not their current releases. On the session's Node 22, npm had installed older releases, because the current ones require Node 24. The AI noticed when pinning the version and measured again.
+
+## Stage 2 revisited: a stronger screen (2026-12-26)
+
+Marcus asked to update the frontend before running the pilot, and to make it striking.
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| The verdict fills the first screen, on a field in its own color | Keep it as a colored word on a white page | The answer must be readable in seconds, and good and bad results get the same emphasis. |
+| Squares slide from their place under A to their place under B | Two static charts | The before and after is what sets the project apart, so the page shows it happening. It plays once, and the reader can switch versions. |
+| The margin-of-error plot stays, as a second step | Replace it with the moving squares | The movement shows what changed; only the interval supports the verdict. |
+| Picking a square opens its answers under the plot | Scroll down to the task list | The reader keeps their place. The list still holds every task, for keyboard and screen readers. |
+| Tasks that got worse are listed before the ones that improved | One list for all | Hiding a regression would weaken the proof. |
+| No new dependency | An animation library | CSS moves the squares. With reduced motion, the page starts on B without animation. |
+
+- **AI:** redesigned the screen and checked it in a browser, at desktop and phone widths, in light and dark mode, for every verdict and for missing data.
+- **Where the AI got it wrong:** on phones, the table first broke words in the middle. The screenshots showed it, and it was fixed.
+- **Skill:** `design-taste-frontend` suggested opening the answer next to its source, which replaced the jump down the page. Its suggested font was not used, to keep the page's identity.

@@ -10,6 +10,7 @@
   --same: light-dark(#7d879b, #8b95a9);
   --worse-field: light-dark(#fbeae1, #2e211c);
   --better-field: light-dark(#e4edfc, #1a2540);
+  --neutral: light-dark(#152238, #2b3448);
   font: 1.0625rem/1.5 "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
@@ -20,10 +21,14 @@ body {
 }
 
 main {
-  max-width: 62rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 5rem;
+  padding-bottom: 6rem;
   overflow-wrap: anywhere;
+}
+
+.wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 h1, h2, h3, h4, p, figure, dl, dd {
@@ -31,21 +36,19 @@ h1, h2, h3, h4, p, figure, dl, dd {
 }
 
 h1 {
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  grid-column: 1 / -1;
+  font-size: clamp(1.375rem, 3vw, 2.25rem);
   line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 2rem 0 0.75rem;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-h2 {
-  font-size: 1.5rem;
-  margin: 4rem 0 1rem;
-}
-
-h3 {
-  font-size: 1.25rem;
-  margin: 3rem 0 0.75rem;
+h2, h3 {
+  font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: clamp(4rem, 9vw, 6.5rem) 0 1.25rem;
 }
 
 h4 {
@@ -59,11 +62,13 @@ code, pre {
 }
 
 .brand {
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .lead {
-  max-width: 42rem;
+  max-width: 44rem;
   font-size: 1.1875rem;
 }
 
@@ -71,36 +76,176 @@ code, pre {
   color: var(--quiet);
 }
 
+/* The verdict's color fills the screen edge to edge. */
+.field {
+  padding-block: 1.5rem clamp(2rem, 4vw, 3rem);
+  color: #ffffff;
+  background: var(--neutral);
+}
+
+.field.improved { background: #1f5fd0; }
+.field.worse { background: #b84712; }
+article + article { margin-top: 6rem; }
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem) 2rem;
+}
+
 .notice {
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 2px dashed var(--same);
-  max-width: 42rem;
+  max-width: 27rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px dashed currentColor;
 }
 
-.model {
-  margin-top: 3rem;
-}
-
-.model-name {
-  font-size: 1.1875rem;
-  color: var(--quiet);
-  overflow-wrap: anywhere;
-}
-
+/* --ems is the width of the word at 1em, so it spans the page at any size. */
 .verdict {
-  font-size: clamp(3rem, 13vw, 6.5rem);
+  --ems: 4.3;
+  font-size: min(calc((min(100vw, 76rem) - 2 * clamp(1.25rem, 4vw, 3rem)) / var(--ems)), 40vh);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
-  margin: 0 0 1rem -0.04em;
+  white-space: nowrap;
+  margin: 0 0 1.25rem -0.035em;
 }
 
-.improved .verdict { color: var(--better); }
-.worse .verdict { color: var(--worse); }
+.worse .verdict { --ems: 4.5; }
+.inconclusive .verdict { --ems: 5.63; }
+
+.finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  font-size: 1.25rem;
+}
 
 figure {
-  margin: 2rem 0 3rem;
+  margin: 2rem 0 0;
+}
+
+.before-after h3 {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* The switch is also the headline number of each version. */
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 2rem;
+}
+
+.switch button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: var(--panel);
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.switch button:hover { background: var(--line); }
+
+.switch button[aria-pressed="true"] {
+  color: var(--page);
+  background: var(--ink);
+}
+
+.switch button > :first-child {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.switch strong {
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.stage {
+  container-type: inline-size;
+}
+
+.dots {
+  --row: var(--wide);
+  --size: calc(100cqw / var(--columns) * 0.9 / var(--row));
+  position: relative;
+  height: calc(round(up, var(--tallest) / var(--row), 1) * var(--size));
+}
+
+.dot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  padding: 2px;
+  border: 0;
+  background: var(--fill) content-box;
+  cursor: pointer;
+  translate:
+    calc(var(--column) * 100cqw / var(--columns) + mod(var(--index), var(--row)) * var(--size))
+    calc(round(down, var(--index) / var(--row), 1) * var(--size) * -1);
+  transition: translate 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.dot.worse, .key .worse { --fill: var(--worse); }
+.dot.better, .key .better { --fill: var(--better); }
+.dot.same, .key .same { --fill: var(--same); }
+.dot:hover, .dot.on { background-color: var(--ink); }
+
+.scale {
+  display: flex;
+  margin-top: 0.5rem;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.scale span {
+  flex: 1;
+  padding-top: 0.5rem;
+  margin-right: calc(100cqw / 40);
+  border-top: 3px solid var(--line);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  background: var(--fill);
+}
+
+.picked {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--panel);
+}
+
+.picked .pair {
+  margin-top: 1rem;
+}
+
+.picked-prompt {
+  font-size: 1.375rem;
+  font-weight: 700;
 }
 
 .sides {
@@ -200,13 +345,7 @@ figure {
 }
 
 figcaption {
-  margin-top: 0.75rem;
-  max-width: 42rem;
-  min-height: 4.5em;
-}
-
-figcaption strong {
-  color: var(--ink);
+  margin-top: 1rem;
 }
 
 table {
@@ -221,6 +360,7 @@ caption {
 }
 
 th, td {
+  overflow-wrap: normal;
   padding: 0.5rem 0 0.5rem 0.75rem;
   text-align: right;
   border-bottom: 1px solid var(--line);
@@ -245,27 +385,29 @@ summary {
   outline-offset: 2px;
 }
 
-.group > summary, .empty {
+.group > summary {
   padding: 0.75rem 0;
   font-weight: 700;
 }
 
-.group, .empty {
+.group {
   border-top: 1px solid var(--line);
 }
 
 .task {
-  margin-left: 1.125rem;
-  scroll-margin: 2rem;
+  border-top: 1px solid var(--line);
 }
 
 .task > summary {
-  padding: 0.5rem 0;
+  padding: 0.75rem 0;
+  font-size: 1.1875rem;
 }
 
 .task > p {
   margin: 0.25rem 0 1rem;
 }
+
+.group .task { margin-left: 1.125rem; }
 
 .rates {
   color: var(--quiet);
@@ -290,21 +432,21 @@ summary {
   margin-bottom: 1.5rem;
 }
 
-.task ol {
+.pair ol {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.task li {
+.pair li {
   padding: 0.625rem 0;
 }
 
-.task li + li {
+.pair li + li {
   border-top: 1px solid var(--line);
 }
 
-.task pre {
+.pair pre {
   margin: 0.25rem 0 0;
   white-space: pre-wrap;
 }
@@ -323,6 +465,14 @@ summary {
   font-weight: 700;
 }
 
+tbody td {
+  white-space: nowrap;
+}
+
+.changes + .group {
+  margin-top: 1.5rem;
+}
+
 .changes dd {
   margin-top: 0.5rem;
 }
@@ -336,20 +486,36 @@ summary {
   margin-bottom: 0.5rem;
 }
 
+tbody tr:first-child > * {
+  font-size: 1.375rem;
+}
+
+@media (max-width: 48rem) {
+  .finding { grid-template-columns: 1fr; }
+  header { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 40rem) {
   :root { font-size: 1rem; }
-  .task { margin-left: 0; }
-  .task .pair { gap: 0.75rem; padding: 0.75rem; }
-  .changes .pair { grid-template-columns: 1fr; gap: 0.75rem; }
+  .finding, .lead { font-size: 1.125rem; }
+  .dots { --row: var(--narrow); }
+  .dot { padding: 1px; }
+  .switch button { padding: 0.75rem; }
+  .group .task { margin-left: 0; }
+  .pair { gap: 0.75rem; }
+  .task .pair { padding: 0.75rem; }
+  .changes .pair { grid-template-columns: 1fr; }
   .rates { display: block; margin-left: 1.125rem; }
   .square { width: 17px; height: 17px; padding: 1px; }
   .tick { font-size: 0.8125rem; }
+  th, td { padding-left: 0.5rem; font-size: 0.9375rem; }
+  tbody tr:first-child > * { font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot, .switch button { transition: none; }
 }
 
 @media (forced-colors: active) {
-  .square, .range, .mean { forced-color-adjust: none; }
-}
-
-.lead + p {
-  margin-top: 0.75rem;
+  .dot, .square, .range, .mean, .key span::before { forced-color-adjust: none; }
 }

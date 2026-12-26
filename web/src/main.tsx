@@ -12,7 +12,7 @@ try {
   root.render(<App result={(await response.json()) as Result} />);
 } catch {
   root.render(
-    <main>
+    <main className="wrap">
       <h1>No result to show</h1>
       <p>
         This page reads <code>result.json</code>, and it is missing or damaged. Create it with{" "}
