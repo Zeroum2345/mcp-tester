@@ -1,6 +1,4 @@
 /* Only what the design page itself needs. The pieces it shows use style.css. */
-.field { transition: background-color var(--motion-reply); }
-
 .states {
   display: flex;
   flex-wrap: wrap;
@@ -78,8 +76,4 @@ header .states { grid-column: 1 / -1; margin-bottom: var(--space-4); }
 @media (max-width: 40rem) {
   .themes, .scale-list > div { grid-template-columns: minmax(0, 1fr); }
   .empty { padding: var(--space-4); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .field { transition: none; }
 }

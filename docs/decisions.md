@@ -200,3 +200,16 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 - **AI:** measured Astryx, split the screen, wrote the tokens, the page and the tests, and compared the screen before and after.
 - **Where the AI was wrong:** the invisible box of the giant verdict covered the buttons above it, so they could not be clicked on a computer; a test caught it. The dark color samples first showed the light theme, because the build rewrote `light-dark()`; the test passed anyway, and only a screenshot showed it. The test now covers that case.
 - **Skills:** `astryx` started the comparison and was not adopted.
+
+### Last redesign of the screen
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Keep the identity, change the composition | A new theme from the Hallmark skill | The colors, the typeface and the giant verdict had just become the design system. What was weak was the order and the use of space. |
+| Show the changed text right after the verdict, with the changed words marked | Leave it at the end of the page | It is what the experiment tests, and it helps explain why version B uses more tokens. |
+| One page and a model switch that shows both verdicts | One full page per model, stacked | The page went from 10,129 to 4,881 pixels high at 1440 pixels wide. The address (`#m1`) keeps the model. |
+| Headings beside their text or chart | Everything in one column | It uses the empty right half and shortens the page. |
+
+- **Marcus:** asked for one last redesign to refine the site.
+- **AI:** chose what to keep and what to change, and added a link to the source code, which the page did not have.
+- **Skills:** `hallmark` gave the method (what to keep, what to fix) and a checker. Its theme draw and its signature comment in the code were not used.

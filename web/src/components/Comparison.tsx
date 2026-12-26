@@ -27,7 +27,8 @@ export function Comparison({ a, b }: { a: Totals; b: Totals }) {
     ["Median time", `${a.seconds.toFixed(2)} s`, `${b.seconds.toFixed(2)} s`, `${signed(b.seconds - a.seconds, 2)} s`],
   );
   return (
-    <section>
+    <section className="split">
+      <div>
       <h3>{tokenChange({ A: a, B: b })}</h3>
       <dl className="bars">
         {VERSIONS.map((v) => {
@@ -43,6 +44,7 @@ export function Comparison({ a, b }: { a: Totals; b: Totals }) {
           );
         })}
       </dl>
+      </div>
       <table>
         <caption>Only the first row decides the verdict. The others are context.</caption>
         <thead>

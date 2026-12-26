@@ -26,6 +26,7 @@ const PAIRS: [string, string, string, number][] = [
   ["worse", "panel", "Got worse, on a panel", 4.5],
   ["same", "page", "Did not change, only as a mark", 3],
   ["same", "panel", "Did not change, on a panel", 3],
+  ["ink", "line", "Words that changed", 4.5],
   ["page", "ink", "The version being shown", 4.5],
   ["on-band", "band-improved", "Verdict: improved", 4.5],
   ["on-band", "band-worse", "Verdict: got worse", 4.5],
@@ -50,7 +51,6 @@ const SPACE: [string, string][] = [
   ["5", "Side by side answers"],
   ["6", "Before a chart"],
   ["7", "Columns"],
-  ["8", "Between models"],
 ];
 
 function luminance(color: string) {
@@ -115,7 +115,7 @@ function Design() {
   const worse = model.rows.filter((r) => r.diff < 0);
   return (
     <main>
-      <Verdict model={model} result={result} id="verdict" others={[]}>
+      <Verdict model={model} result={result} id="verdict">
         <header>
           <p className="brand">toolverdict</p>
           <a href="./">See the real result</a>
@@ -199,7 +199,7 @@ function Design() {
       </section>
 
       <section className="wrap">
-        <h2>Eight steps of space</h2>
+        <h2>Seven steps of space</h2>
         <dl className="scale-list">
           {SPACE.map(([step, use]) => (
             <div key={step}>

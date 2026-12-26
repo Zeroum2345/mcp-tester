@@ -38,18 +38,19 @@ export function BeforeAfter(props: { model: Model; versions: Both<Totals>; resul
   const size = {
     "--columns": columns,
     "--tallest": Math.max(...height.A, ...height.B),
-    "--wide": Math.round(28 / columns),
+    "--wide": Math.round(40 / columns),
     "--narrow": Math.max(2, Math.round(15 / columns)),
   } as CSSProperties;
 
   return (
     <section className="before-after">
-      <h3>The same {rows.length} tasks, before and after</h3>
-      <p className="lead">
-        An AI model picks a tool by reading its description. Every task ran {times(repetitions)}{" "}
-        with each version. Each square is one task, and it moves right when the model picks the
-        right tool more often.
-      </p>
+      <div className="intro">
+        <h3>The same {rows.length} tasks, before and after</h3>
+        <p className="lead">
+          Each square is one task. {model.id} answered it {times(repetitions)} with each version.
+          The square moves right when the model picks the right tool more often.
+        </p>
+      </div>
       <div className="switch" role="group" aria-label="Version shown">
         {VERSIONS.map((v) => (
           <button

@@ -37,7 +37,6 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 6rem;
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --gutter: clamp(1.25rem, 4vw, 3rem);
 
