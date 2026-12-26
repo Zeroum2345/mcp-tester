@@ -119,7 +119,7 @@ Version A was wrong in 1 of 34 answers, and that one was malformed or cut off. A
 
 | Decision | Alternatives | Reason |
 |---|---|---|
-| Second pilot with 24 less literal requests (proposed by the AI, waiting for Marcus) | Change the server now | The first requests nearly named the tool ("Rename", "Find every file"). People ask less directly, and that is where descriptions should matter. |
+| Second pilot with 24 less literal requests | Change the server now | The first requests nearly named the tool ("Rename", "Find every file"). People ask less directly, and that is where descriptions should matter. |
 | Add `qwen3:1.7b` next to `qwen3:8b` | Only the larger model | It shows whether the ceiling comes from the tasks or from the model. |
 | Choose the setup by version A's score, never by the difference between A and B | Pick whatever favors B | Otherwise the study would be chosen to confirm its own answer. |
 
