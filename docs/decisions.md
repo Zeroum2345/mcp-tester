@@ -214,3 +214,8 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 - **AI:** chose what to keep and what to change, and added a link to the source code, which the page did not have.
 - **Skills:** `hallmark` gave the method (what to keep, what to fix) and a checker. Its theme draw and its signature comment in the code were not used.
 - **Where the AI was wrong:** until the font loaded, a wider substitute could make the giant word 27 pixels too wide on a phone. It passed on one computer and failed on GitHub, in the last pull request before publishing. A test now forces that case.
+
+### README
+
+- **Marcus:** asked for a better opening and pointed out that the page is not a demo, because it only shows results. The link now says "See the results of the study".
+- **AI:** put what the project does and what the study found before the picture, explained in one sentence what MCP servers are for, added the browser tests, and removed a claim that everything works the same on macOS, which has not been tested.
