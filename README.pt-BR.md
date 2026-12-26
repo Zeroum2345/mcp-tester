@@ -153,3 +153,7 @@ Serve qualquer API compatível com a da OpenAI. Se ela precisar de chave, copie 
 ## Decisões
 
 O arquivo [`docs/decisions.md`](docs/decisions.md), em inglês, registra cada decisão, as alternativas, o que a IA fez, o que uma pessoa decidiu e onde a IA errou. Pesquisa relacionada: [um estudo com 856 ferramentas de 103 servidores MCP](https://arxiv.org/abs/2602.14878) sobre problemas nas descrições.
+
+## Licença
+
+[MIT](LICENSE). Os nomes e as descrições das ferramentas em `studies/filesystem` vêm do projeto [MCP servers](https://github.com/modelcontextprotocol/servers) e mantêm [a licença deles](studies/filesystem/LICENSE-mcp-servers).

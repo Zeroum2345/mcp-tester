@@ -176,6 +176,8 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 | The demo is the normal build, with the study's `result.json` | A separate demo | One page to maintain, with no server and no keys. |
 | README in English and Portuguese, with the same content | English only | Marcus planned both. Code, page and documents stay in English. |
 | A drawing of drawers with similar labels, as a still image | An interactive version | GitHub does not run scripts in a README. |
+| Publish the demo on GitHub Pages, from `main` | Another static host | It is free for a public repository, and only what reaches `main` is published. |
+| MIT license, approved by Marcus | No license | Others may use the code. The MCP servers' texts keep their own license, included next to them. |
 | Cite the study of 856 tools without its percentages | Quote them | The session's network blocked the paper, and a search confirmed only its title and size. |
 
 - **Skills:** `hairline-create` made the drawers, and its automatic check approved the frame, both themes and the small size.
