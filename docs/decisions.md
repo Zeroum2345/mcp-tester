@@ -124,3 +124,24 @@ Version A was wrong in 1 of 34 answers, and that one was malformed or cut off. A
 | Choose the setup by version A's score, never by the difference between A and B | Pick whatever favors B | Otherwise the study would be chosen to confirm its own answer. |
 
 - **Where the AI got it wrong:** its first pilot tasks were too easy to separate the two versions.
+
+### Pilot 2 (2026-12-26)
+
+Marcus ran it on Windows: 24 tuning tasks, 2 repetitions, 96 calls per model.
+
+| Right tool | A (1.0.0) | B (2.6.0) | Change in tokens |
+|---|---|---|---|
+| `qwen3:8b` | 85.4% | 85.4% | +47.8% |
+| `qwen3:1.7b` | 77.1% | 66.7% | +54.4% |
+
+Version A is below the 90% limit in both models, so the setup goes to the test stage. The differences between A and B here are not a verdict, and they were not used to choose anything.
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Keep both models, with one verdict each | Only the one with the larger difference | Choosing by the difference would bias the study. The page warns that every extra model raises the chance of a wrong verdict. |
+| 80 test tasks and 3 repetitions, 480 calls per model | 40 tasks, the minimum | More tasks detect smaller changes. Judging by the spread in the pilots, 80 tasks reliably detect a change of about 10 points; a smaller one will probably be inconclusive. |
+| 5 tasks for each of the 13 tools in use, and 15 that need no tool | Focus on the tools where B did worse or better | The quota was set before writing, so the pilots could not steer the test. |
+| Save the digest of each Ollama model | Save only the name | A name can point to different weights later. |
+| Publish the study's database in the repository | Only the final numbers | Anyone can check every raw answer. It holds no keys. |
+
+**Known limits:** the AI wrote the test tasks after seeing both pilots and both versions of the descriptions, and one person reviews them. The balance between tools does not follow real usage.

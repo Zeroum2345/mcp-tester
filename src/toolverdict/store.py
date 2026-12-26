@@ -24,6 +24,15 @@ CREATE TABLE IF NOT EXISTS calls (
   response TEXT NOT NULL,
   PRIMARY KEY (experiment_id, base_url, model, task_id, version, repetition)
 );
+-- An Ollama name like "qwen3:8b" can point to new weights later; the digest cannot.
+CREATE TABLE IF NOT EXISTS digests (
+  experiment_id TEXT NOT NULL REFERENCES experiments(id),
+  base_url TEXT NOT NULL,
+  model TEXT NOT NULL,
+  digest TEXT NOT NULL,
+  details TEXT NOT NULL,
+  PRIMARY KEY (experiment_id, base_url, model, digest)
+);
 """
 
 
@@ -39,6 +48,14 @@ def save_experiment(db, exp) -> None:
         db.execute(
             "INSERT OR IGNORE INTO experiments VALUES (?, ?, ?)",
             (exp.id, time.time(), exp.definition),
+        )
+
+
+def save_digest(db, exp, model, digest, details) -> None:
+    with db:
+        db.execute(
+            "INSERT OR IGNORE INTO digests VALUES (?, ?, ?, ?, ?)",
+            (exp.id, model.base_url, model.id, digest, details),
         )
 
 

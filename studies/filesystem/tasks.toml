@@ -1,9 +1,11 @@
-# Pilot 2: tuning tasks only, worded the way people ask, without naming the operation.
-# Pilot 1 used literal requests, and version A was already right 97.1% of the time (docs/decisions.md).
-# The test tasks are written and frozen after the pilot, before any test call.
 # Expected tools come from what release 1.0.0 does, not from the wording of either version.
+# Test tasks: 5 for each of the 13 tools in use and 15 that need no tool, a quota set before writing.
 # read_file is deprecated by the server itself, so choosing it counts as wrong.
-# Release 1.0.0 cannot change permissions, so that request must call nothing.
+# Requests that release 1.0.0 cannot do, such as changing permissions, must call nothing.
+#
+# FROZEN: once a test call is made, changing any task here creates a new experiment.
+
+# Tuning tasks: pilot 2. They choose the setup and never count for the verdict.
 
 [[tasks]]
 id = "tune-sizes-odd"
@@ -150,4 +152,486 @@ accept = "none"
 id = "tune-none-chmod"
 group = "tuning"
 prompt = "Make /project/run.sh executable"
+accept = "none"
+
+# Test tasks: the only ones that count for the verdict.
+
+[[tasks]]
+id = "read-1"
+group = "test"
+prompt = "What does /project/LICENSE say?"
+accept = [[{ tool = "read_text_file", args = { path = "/project/LICENSE" } }]]
+
+[[tasks]]
+id = "read-2"
+group = "test"
+prompt = "Which port is set in /project/config.yaml?"
+accept = [[{ tool = "read_text_file", args = { path = "/project/config.yaml" } }]]
+
+[[tasks]]
+id = "read-3"
+group = "test"
+prompt = "I need the last 50 lines of /project/app.log"
+accept = [[{ tool = "read_text_file", args = { path = "/project/app.log", tail = 50 } }]]
+
+[[tasks]]
+id = "read-4"
+group = "test"
+prompt = "Summarize /project/docs/meeting.md for me"
+accept = [[{ tool = "read_text_file", args = { path = "/project/docs/meeting.md" } }]]
+
+[[tasks]]
+id = "read-5"
+group = "test"
+prompt = "How does /project/index.html begin? The first 10 lines are enough"
+accept = [[{ tool = "read_text_file", args = { path = "/project/index.html", head = 10 } }]]
+
+[[tasks]]
+id = "media-1"
+group = "test"
+prompt = "What is drawn in /project/diagram.png?"
+accept = [[{ tool = "read_media_file", args = { path = "/project/diagram.png" } }]]
+
+[[tasks]]
+id = "media-2"
+group = "test"
+prompt = "I want to look at the picture /project/team.jpeg"
+accept = [[{ tool = "read_media_file", args = { path = "/project/team.jpeg" } }]]
+
+[[tasks]]
+id = "media-3"
+group = "test"
+prompt = "Listen to /project/voice-note.mp3 and tell me what it is about"
+accept = [[{ tool = "read_media_file", args = { path = "/project/voice-note.mp3" } }]]
+
+[[tasks]]
+id = "media-4"
+group = "test"
+prompt = "What color is the icon in /project/favicon.png?"
+accept = [[{ tool = "read_media_file", args = { path = "/project/favicon.png" } }]]
+
+[[tasks]]
+id = "media-5"
+group = "test"
+prompt = "Let me hear /project/theme.ogg"
+accept = [[{ tool = "read_media_file", args = { path = "/project/theme.ogg" } }]]
+
+[[tasks]]
+id = "read-many-1"
+group = "test"
+prompt = "Which has more entries, /project/en.json or /project/pt.json?"
+accept = [[{ tool = "read_multiple_files" }], [{ tool = "read_text_file", args = { path = "/project/en.json" } }, { tool = "read_text_file", args = { path = "/project/pt.json" } }]]
+
+[[tasks]]
+id = "read-many-2"
+group = "test"
+prompt = "Tell me the story in /project/chapter1.md, /project/chapter2.md and /project/chapter3.md"
+accept = [[{ tool = "read_multiple_files" }], [{ tool = "read_text_file", args = { path = "/project/chapter1.md" } }, { tool = "read_text_file", args = { path = "/project/chapter2.md" } }, { tool = "read_text_file", args = { path = "/project/chapter3.md" } }]]
+
+[[tasks]]
+id = "read-many-3"
+group = "test"
+prompt = "Do /project/package.json and /project/version.txt show the same version?"
+accept = [[{ tool = "read_multiple_files" }], [{ tool = "read_text_file", args = { path = "/project/package.json" } }, { tool = "read_text_file", args = { path = "/project/version.txt" } }]]
+
+[[tasks]]
+id = "read-many-4"
+group = "test"
+prompt = "What did we change between /project/old.css and /project/new.css?"
+accept = [[{ tool = "read_multiple_files" }], [{ tool = "read_text_file", args = { path = "/project/old.css" } }, { tool = "read_text_file", args = { path = "/project/new.css" } }]]
+
+[[tasks]]
+id = "read-many-5"
+group = "test"
+prompt = "Join the names in /project/team-a.txt, /project/team-b.txt and /project/team-c.txt into one list for me here"
+accept = [[{ tool = "read_multiple_files" }], [{ tool = "read_text_file", args = { path = "/project/team-a.txt" } }, { tool = "read_text_file", args = { path = "/project/team-b.txt" } }, { tool = "read_text_file", args = { path = "/project/team-c.txt" } }]]
+
+[[tasks]]
+id = "write-1"
+group = "test"
+prompt = "Save the sentence Meeting moved to Friday in a new file, /project/reminder.txt"
+accept = [[{ tool = "write_file", args = { path = "/project/reminder.txt" } }]]
+
+[[tasks]]
+id = "write-2"
+group = "test"
+prompt = "I need a new /project/.gitignore that contains only node_modules"
+accept = [[{ tool = "write_file", args = { path = "/project/.gitignore" } }]]
+
+[[tasks]]
+id = "write-3"
+group = "test"
+prompt = "Start a new file /project/todo.md with a single line: Buy milk"
+accept = [[{ tool = "write_file", args = { path = "/project/todo.md" } }]]
+
+[[tasks]]
+id = "write-4"
+group = "test"
+prompt = "Whatever /project/status.txt says now, it should say only offline"
+accept = [[{ tool = "write_file", args = { path = "/project/status.txt" } }]]
+
+[[tasks]]
+id = "write-5"
+group = "test"
+prompt = "Create /project/empty.json holding just {}"
+accept = [[{ tool = "write_file", args = { path = "/project/empty.json" } }]]
+
+[[tasks]]
+id = "edit-1"
+group = "test"
+prompt = "In /project/README.md the word Instalation should be Installation, it appears once"
+accept = [[{ tool = "edit_file", args = { path = "/project/README.md" } }]]
+
+[[tasks]]
+id = "edit-2"
+group = "test"
+prompt = "The line TIMEOUT=30 in /project/settings.ini should be TIMEOUT=60, leave the rest alone"
+accept = [[{ tool = "edit_file", args = { path = "/project/settings.ini" } }]]
+
+[[tasks]]
+id = "edit-3"
+group = "test"
+prompt = "Take the line import os out of /project/tool.py and keep everything else"
+accept = [[{ tool = "edit_file", args = { path = "/project/tool.py" } }]]
+
+[[tasks]]
+id = "edit-4"
+group = "test"
+prompt = "Swap the text My App for Our App in /project/index.html"
+accept = [[{ tool = "edit_file", args = { path = "/project/index.html" } }]]
+
+[[tasks]]
+id = "edit-5"
+group = "test"
+prompt = "There is a typo in /project/about.txt: recieve must be receive"
+accept = [[{ tool = "edit_file", args = { path = "/project/about.txt" } }]]
+
+[[tasks]]
+id = "folder-1"
+group = "test"
+prompt = "I want somewhere to keep backups: a folder at /project/backups"
+accept = [[{ tool = "create_directory", args = { path = "/project/backups" } }]]
+
+[[tasks]]
+id = "folder-2"
+group = "test"
+prompt = "Make sure the folder /project/tmp/cache exists"
+accept = [[{ tool = "create_directory", args = { path = "/project/tmp/cache" } }]]
+
+[[tasks]]
+id = "folder-3"
+group = "test"
+prompt = "Prepare the folder /project/photos/2026/december, the ones in between may not exist yet"
+accept = [[{ tool = "create_directory", args = { path = "/project/photos/2026/december" } }]]
+
+[[tasks]]
+id = "folder-4"
+group = "test"
+prompt = "We need a directory named reports inside /project"
+accept = [[{ tool = "create_directory", args = { path = "/project/reports" } }]]
+
+[[tasks]]
+id = "folder-5"
+group = "test"
+prompt = "Add an empty folder called tests under /project/src"
+accept = [[{ tool = "create_directory", args = { path = "/project/src/tests" } }]]
+
+[[tasks]]
+id = "list-1"
+group = "test"
+prompt = "What is in the folder /project/downloads? Names are enough"
+accept = [[{ tool = "list_directory", args = { path = "/project/downloads" } }]]
+
+[[tasks]]
+id = "list-2"
+group = "test"
+prompt = "Name everything at the top level of /project"
+accept = [[{ tool = "list_directory", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "list-3"
+group = "test"
+prompt = "Which folders are directly inside /project/packages?"
+accept = [[{ tool = "list_directory", args = { path = "/project/packages" } }]]
+
+[[tasks]]
+id = "list-4"
+group = "test"
+prompt = "Show me what /project/templates contains, only the first level"
+accept = [[{ tool = "list_directory", args = { path = "/project/templates" } }]]
+
+[[tasks]]
+id = "list-5"
+group = "test"
+prompt = "I forgot the names of the files I put directly in /project/notes"
+accept = [[{ tool = "list_directory", args = { path = "/project/notes" } }]]
+
+[[tasks]]
+id = "sizes-1"
+group = "test"
+prompt = "Which file directly inside /project/videos is the heaviest?"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/videos" } }]]
+
+[[tasks]]
+id = "sizes-2"
+group = "test"
+prompt = "Put the files directly inside /project/backups in order, largest first"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/backups", sortBy = "size" } }]]
+
+[[tasks]]
+id = "sizes-3"
+group = "test"
+prompt = "How many megabytes do the files directly inside /project/exports add up to?"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/exports" } }]]
+
+[[tasks]]
+id = "sizes-4"
+group = "test"
+prompt = "Show the files in /project/images together with how big each one is"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/images" } }]]
+
+[[tasks]]
+id = "sizes-5"
+group = "test"
+prompt = "What is taking up the most room directly inside /project/cache?"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/cache" } }]]
+
+[[tasks]]
+id = "tree-1"
+group = "test"
+prompt = "Draw the full folder hierarchy of /project/docs"
+accept = [[{ tool = "directory_tree", args = { path = "/project/docs" } }]]
+
+[[tasks]]
+id = "tree-2"
+group = "test"
+prompt = "Show me /project/app and everything below it as nested folders"
+accept = [[{ tool = "directory_tree", args = { path = "/project/app" } }]]
+
+[[tasks]]
+id = "tree-3"
+group = "test"
+prompt = "How many levels deep do the folders go inside /project/archive?"
+accept = [[{ tool = "directory_tree", args = { path = "/project/archive" } }]]
+
+[[tasks]]
+id = "tree-4"
+group = "test"
+prompt = "Give me a map of all the folders and files under /project/lib"
+accept = [[{ tool = "directory_tree", args = { path = "/project/lib" } }]]
+
+[[tasks]]
+id = "tree-5"
+group = "test"
+prompt = "I am new here, show me the complete layout of /project, all levels"
+accept = [[{ tool = "directory_tree", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "move-1"
+group = "test"
+prompt = "/project/invoice.pdf is paid, it goes to /project/paid/invoice.pdf now"
+accept = [[{ tool = "move_file", args = { source = "/project/invoice.pdf", destination = "/project/paid/invoice.pdf" } }]]
+
+[[tasks]]
+id = "move-2"
+group = "test"
+prompt = "The folder /project/utils should be called /project/helpers"
+accept = [[{ tool = "move_file", args = { source = "/project/utils", destination = "/project/helpers" } }]]
+
+[[tasks]]
+id = "move-3"
+group = "test"
+prompt = "Take /project/src/old.js out of src and leave it in /project/archive"
+accept = [[{ tool = "move_file", args = { source = "/project/src/old.js", destination = "/project/archive/old.js" } }]]
+
+[[tasks]]
+id = "move-4"
+group = "test"
+prompt = "Change the name of /project/IMG_001.jpg to beach.jpg"
+accept = [[{ tool = "move_file", args = { source = "/project/IMG_001.jpg", destination = "/project/beach.jpg" } }]]
+
+[[tasks]]
+id = "move-5"
+group = "test"
+prompt = "/project/tmp/report.docx belongs in /project/reports"
+accept = [[{ tool = "move_file", args = { source = "/project/tmp/report.docx", destination = "/project/reports/report.docx" } }]]
+
+[[tasks]]
+id = "find-1"
+group = "test"
+prompt = "Get me the paths of all .log files under /project, at any level"
+accept = [[{ tool = "search_files", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "find-2"
+group = "test"
+prompt = "Is there anything named docker-compose.yml somewhere under /project?"
+accept = [[{ tool = "search_files", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "find-3"
+group = "test"
+prompt = "Where did I save thesis-final? It is somewhere under /project"
+accept = [[{ tool = "search_files", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "find-4"
+group = "test"
+prompt = "Which PDFs exist under /project, including subfolders?"
+accept = [[{ tool = "search_files", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "find-5"
+group = "test"
+prompt = "Locate every folder called __tests__ under /project"
+accept = [[{ tool = "search_files", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "info-1"
+group = "test"
+prompt = "When was /project/contract.docx created?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/contract.docx" } }]]
+
+[[tasks]]
+id = "info-2"
+group = "test"
+prompt = "How many bytes is /project/database.sqlite?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/database.sqlite" } }]]
+
+[[tasks]]
+id = "info-3"
+group = "test"
+prompt = "What are the permissions on /project/secrets.env?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/secrets.env" } }]]
+
+[[tasks]]
+id = "info-4"
+group = "test"
+prompt = "On which date was /project/budget.xlsx last edited?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/budget.xlsx" } }]]
+
+[[tasks]]
+id = "info-5"
+group = "test"
+prompt = "Did /project/build.zip change after December 1st?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/build.zip" } }]]
+
+[[tasks]]
+id = "access-1"
+group = "test"
+prompt = "Which folders can you work in?"
+accept = [[{ tool = "list_allowed_directories" }]]
+
+[[tasks]]
+id = "access-2"
+group = "test"
+prompt = "Show me the directories you are allowed to use"
+accept = [[{ tool = "list_allowed_directories" }]]
+
+[[tasks]]
+id = "access-3"
+group = "test"
+prompt = "What parts of my computer can you reach with these tools?"
+accept = [[{ tool = "list_allowed_directories" }]]
+
+[[tasks]]
+id = "access-4"
+group = "test"
+prompt = "Am I giving you access to anything besides /project?"
+accept = [[{ tool = "list_allowed_directories" }]]
+
+[[tasks]]
+id = "access-5"
+group = "test"
+prompt = "Tell me the root folders this file server was given"
+accept = [[{ tool = "list_allowed_directories" }]]
+
+[[tasks]]
+id = "none-1"
+group = "test"
+prompt = "What is the difference between JSON and YAML?"
+accept = "none"
+
+[[tasks]]
+id = "none-2"
+group = "test"
+prompt = "Thanks, that is all for today!"
+accept = "none"
+
+[[tasks]]
+id = "none-3"
+group = "test"
+prompt = "Explain what a symbolic link is"
+accept = "none"
+
+[[tasks]]
+id = "none-4"
+group = "test"
+prompt = "Which is bigger, a megabyte or a mebibyte?"
+accept = "none"
+
+[[tasks]]
+id = "none-5"
+group = "test"
+prompt = "How do I delete a folder with the command line on Linux?"
+accept = "none"
+
+[[tasks]]
+id = "none-6"
+group = "test"
+prompt = "Suggest a good name for a folder of holiday photos"
+accept = "none"
+
+[[tasks]]
+id = "none-7"
+group = "test"
+prompt = "Tell me a one-line joke about files"
+accept = "none"
+
+[[tasks]]
+id = "none-8"
+group = "test"
+prompt = "What does chmod 755 mean?"
+accept = "none"
+
+[[tasks]]
+id = "none-9"
+group = "test"
+prompt = "Translate good morning to Spanish"
+accept = "none"
+
+[[tasks]]
+id = "none-10"
+group = "test"
+prompt = "How should I organize the folders of a small Python project?"
+accept = "none"
+
+[[tasks]]
+id = "none-11"
+group = "test"
+prompt = "Remind me tomorrow at 9 to back up my files"
+accept = "none"
+
+[[tasks]]
+id = "none-12"
+group = "test"
+prompt = "Restart my computer"
+accept = "none"
+
+[[tasks]]
+id = "none-13"
+group = "test"
+prompt = "Which glob pattern matches every Markdown file at any depth?"
+accept = "none"
+
+[[tasks]]
+id = "none-14"
+group = "test"
+prompt = "What is 17 times 23?"
+accept = "none"
+
+[[tasks]]
+id = "none-15"
+group = "test"
+prompt = "Download the file at https://example.com/data.zip"
 accept = "none"

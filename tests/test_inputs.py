@@ -89,3 +89,6 @@ def test_filesystem_study_loads_and_mentions_only_its_own_tools():
     texts = json.dumps(exp.tools["B"])
     # Tools that release 2.6.0 has and 1.0.0 does not.
     assert not [t for t in ("append_file", "copy_file", "delete_file", "delete_directory") if t in texts]
+    test = [t for t in exp.tasks if t.group == "test"]
+    prompts = {t.prompt for t in exp.tasks}
+    assert len(test) == 80 and len(prompts) == len(exp.tasks)

@@ -149,6 +149,16 @@ def ask(db, client, exp, model, key, task, version, repetition) -> bool:
     return False
 
 
+def record_digest(db, client, exp, model) -> None:
+    """Save which weights an Ollama model name points to. Other local servers have no such list."""
+    try:
+        found = client.get(httpx2.URL(model.base_url).join("/api/tags"), timeout=10).json()["models"]
+        entry = next(m for m in found if m["name"] == model.id)
+        store.save_digest(db, exp, model, entry["digest"], json.dumps(entry))
+    except (httpx2.HTTPError, ValueError, LookupError, TypeError, StopIteration):
+        print(f"{model.id}: exact version not recorded (is it an Ollama model?)")
+
+
 def run_model(db, exp, model, group, progress) -> None:
     key = os.environ.get(model.api_key_env, "") if model.api_key_env else ""
     simulated = model.base_url == "fake"
@@ -159,6 +169,8 @@ def run_model(db, exp, model, group, progress) -> None:
         timeout=300,  # a local model may need minutes to load
         transport=httpx2.MockTransport(fake.respond) if simulated else None,
     ) as client:
+        if not simulated and not model.api_key_env:
+            record_digest(db, client, exp, model)
         for i, (task, version, repetition) in enumerate(todo, 1):
             progress(i, len(todo))
             answered = ask(db, client, exp, model, key, task, version, repetition)

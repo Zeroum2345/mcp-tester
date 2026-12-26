@@ -3,6 +3,7 @@
 __pycache__/
 .pytest_cache/
 *.db
+!studies/**/*.db
 *.db-journal
 node_modules/
 dist/

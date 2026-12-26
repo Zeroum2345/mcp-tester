@@ -1,7 +1,7 @@
 # Question: did the official rewrite of the filesystem server's descriptions help?
 # Version A: the texts of release 1.0.0. Version B: the texts of release 2.6.0 on the same 14 tools.
 system_prompt = "You help a user with the files in /project. Use a tool only when the request needs one."
-repetitions = 2
+repetitions = 3
 temperature = 0.7
 max_output_tokens = 2048
 

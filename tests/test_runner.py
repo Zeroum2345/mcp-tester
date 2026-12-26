@@ -213,3 +213,22 @@ def test_export_describes_invalid_answers(exp, db, sent):
     run(db, exp)
     answer = verdict.export(db, exp)["models"][0]["rows"][0]["answers"]["A"][0]
     assert answer == {"right": False, "invalid": True, "calls": [], "text": ""}
+
+
+def test_records_the_exact_ollama_model_and_survives_other_servers(exp, db, capsys):
+    model = exp.config.models[0]
+    model.base_url = "http://localhost:11434/v1"
+    store.save_experiment(db, exp)
+    entry = {"name": model.id, "digest": "abc123", "details": {"quantization_level": "Q4_K_M"}}
+    paths = []
+
+    def ollama(request):
+        paths.append(request.url.path)
+        return httpx2.Response(200, json={"models": [entry]})
+
+    for reply in (ollama, lambda _: httpx2.Response(404, text="not found")):
+        with httpx2.Client(transport=httpx2.MockTransport(reply)) as client:
+            runner.record_digest(db, client, exp, model)
+    assert paths == ["/api/tags"]
+    assert [r["digest"] for r in db.execute("SELECT digest FROM digests")] == ["abc123"]
+    assert "not recorded" in capsys.readouterr().out
