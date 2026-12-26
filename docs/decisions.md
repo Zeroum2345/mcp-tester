@@ -61,7 +61,7 @@
 |---|---|---|
 | Study the official filesystem server | git, memory, Notion, MongoDB, Todoist, Playwright | Similar tools, no key needed, and anyone understands "read a file". Notion, MongoDB and Todoist use over 13k tokens per call; Playwright needs several steps. |
 | Pin release 1.0.0 as version A | Release 2.6.0 | 2.6.0 already has rewritten descriptions and twice the tokens, about 4,200 to 5,700 per call. |
-| Version B is the maintainers' own rewrite, from release 2.6.0 (proposed by the AI, waiting for Marcus) | A version B written by the AI | It is a real change that nobody on this project wrote, so the result cannot be tuned in our favor. |
+| Version B is the maintainers' own rewrite, from release 2.6.0 | A version B written by the AI | It is a real change that nobody on this project wrote, so the result cannot be tuned in our favor. |
 | Pilot with 17 tuning tasks and 2 repetitions, 68 calls per model | Write all the test tasks first | If version A is already right about 90% of the time or more, there is little left to improve and the study would likely be inconclusive. |
 | Choosing the deprecated `read_file` counts as wrong | Accept both | The server itself says to use `read_text_file`. |
 
@@ -69,6 +69,6 @@
 
 ### Who did what
 
-- **Marcus:** approved the filesystem server and asked for every decision to be documented, in English.
+- **Marcus:** approved the filesystem server and, after the correction below, the maintainers' rewrite as version B; asked for every decision to be documented, in English.
 - **AI:** measured the candidates, wrote the pilot tasks and built version B from the two releases.
 - **Where the AI got it wrong:** the comparison Marcus approved used filesystem 1.0.0, memory 1.0.0 and Todoist 11.0.0, not their current releases. On the session's Node 22, npm had installed older releases, because the current ones require Node 24. The AI noticed when pinning the version and measured again.
