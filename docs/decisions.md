@@ -147,3 +147,22 @@ Version A is below the 90% limit in both models, so the setup goes to the test s
 **Known limits:** the AI wrote the test tasks after seeing both pilots and both versions of the descriptions, and one person reviews them. The balance between tools does not follow real usage.
 
 - **Marcus:** approved the 80 test tasks without changes, before any test call. The AI had pointed out three that may be ambiguous: `read-many-5`, `none-15` and `access-4`. They stay as they are.
+
+### Result (2026-12-26)
+
+Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls per model, all 80 tasks complete. Numbers below come from the report Marcus pasted; the database is not in the repository yet.
+
+| | A (1.0.0) | B (2.6.0) | Difference, 95% CI | Tokens | Verdict |
+|---|---|---|---|---|---|
+| `qwen3:8b` | 94.2% | 95.8% | +1.7 points [-0.8; +4.6] | +53.8% | Inconclusive |
+| `qwen3:1.7b` | 82.5% | 79.6% | -2.9 points [-10.0; +4.2] | +53.0% | Inconclusive |
+
+**What it supports:** the study did not show that the official rewrite helps these two models choose the right tool, and it used about 53% more tokens. Inconclusive does not mean equal: a small gain or loss is still possible.
+
+**What it does not support:** in `qwen3:1.7b`, four of the five `directory_tree` tasks moved to `list_directory` with B. The description of `directory_tree` is the same in A and B (only its parameters gained text), while the one of `list_directory` was rewritten and now names `directory_tree` for recursive views. This was noticed after the run, so it is a lead for a new experiment, not a conclusion.
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Publish both results as they are | Add tasks, repetitions or models until a verdict appears | Repeating until it "works" would make the margin of error meaningless. |
+
+- **Where the AI got it wrong:** the 90% limit was checked on pilot 2, but the test tasks turned out easier for `qwen3:8b` (94.2% with A, against 85.4%). That left at most 5.8 points to gain, so this model could hardly show an improvement.
