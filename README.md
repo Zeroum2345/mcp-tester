@@ -2,13 +2,15 @@
 
 [Português](README.pt-BR.md)
 
-**[Open the live demo](https://zeroum2345.github.io/mcp-tester/)**: the real result of the study below, with nothing to install.
+**Find out whether new tool descriptions really help AI models, or only cost more.**
 
-[See its design system](https://zeroum2345.github.io/mcp-tester/design.html), with every state of the screen live.
+AI models use tools, such as reading a file or searching a calendar, through MCP servers. They choose a tool by reading its description, so rewriting that text can help or hurt.
 
-**You rewrote the descriptions of your MCP tools. Did it help, did it hurt, or can't you tell?**
+toolverdict answers with a controlled experiment. It gives the same tasks to the same models, several times, with the current descriptions (A) and with the new ones (B). Each model gets a verdict: improved, got worse or inconclusive. With it come the margin of error, the change in cost and the tasks that got worse.
 
-toolverdict answers with a controlled experiment: the same tasks, on the same models, several times, with the current descriptions (A) and the new ones (B). Each model gets a verdict with a margin of error, the change in cost and the tasks that got worse.
+In the first study, an official rewrite used about 53% more tokens, and the test could not show that it helped.
+
+**[See the results of the study](https://zeroum2345.github.io/mcp-tester/)**, or [the design system of that page](https://zeroum2345.github.io/mcp-tester/design.html).
 
 ![Before and after: the same 80 tasks with the current and the new descriptions. The verdict is inconclusive, and version B used 54% more tokens.](docs/images/before-after.png)
 
@@ -43,7 +45,7 @@ Every raw answer is in [`studies/filesystem/results.db`](studies/filesystem).
 
 ## Run it
 
-It works the same on Windows, macOS and Linux. You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/), which also installs Python.
+The commands are the same on Windows, macOS and Linux, except where noted. You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/), which also installs Python.
 
 Install uv on Windows (PowerShell):
 
@@ -99,6 +101,16 @@ If PowerShell says that running scripts is disabled, use `npm.cmd` instead of `n
 
 ```bash
 uv run pytest
+```
+
+The screen has its own browser tests. In the `web` folder, after `npm ci`:
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
 ```
 
 ## Repeat the study

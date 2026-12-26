@@ -2,13 +2,15 @@
 
 [English](README.md)
 
-**[Abrir a demo](https://zeroum2345.github.io/mcp-tester/)**: o resultado real do estudo abaixo, sem instalar nada. A página está em inglês.
+**Descubra se as novas descrições das suas ferramentas ajudam mesmo os modelos de IA ou só custam mais.**
 
-[Ver o design system](https://zeroum2345.github.io/mcp-tester/design.html), com todos os estados da tela funcionando.
+Modelos de IA usam ferramentas, como ler um arquivo ou consultar uma agenda, por meio de servidores MCP. Eles escolhem a ferramenta lendo a descrição dela, então reescrever esse texto pode ajudar ou atrapalhar.
 
-**Você reescreveu as descrições das ferramentas do seu servidor MCP. Ajudou, atrapalhou ou não dá para saber?**
+O toolverdict responde com um experimento controlado. Ele dá as mesmas tarefas aos mesmos modelos, várias vezes, com as descrições atuais (A) e com as novas (B). Cada modelo recebe um veredito: melhorou, piorou ou inconclusivo. Junto vêm a margem de erro, a mudança no custo e as tarefas que pioraram.
 
-O toolverdict responde com um experimento controlado: as mesmas tarefas, nos mesmos modelos, várias vezes, com as descrições atuais (A) e com as novas (B). Cada modelo recebe um veredito com margem de erro, a mudança no custo e as tarefas que pioraram.
+No primeiro estudo, uma reescrita oficial usou cerca de 53% mais tokens, e o teste não conseguiu mostrar que ela ajudou.
+
+**[Ver os resultados do estudo](https://zeroum2345.github.io/mcp-tester/)**, em inglês, ou [o design system da página](https://zeroum2345.github.io/mcp-tester/design.html).
 
 ![Antes e depois: as mesmas 80 tarefas com as descrições atuais e as novas. O veredito é inconclusivo, e a versão B usou 54% mais tokens.](docs/images/before-after.png)
 
@@ -43,7 +45,7 @@ Todas as respostas brutas estão em [`studies/filesystem/results.db`](studies/fi
 
 ## Como rodar
 
-Funciona do mesmo jeito no Windows, no macOS e no Linux. Você precisa do [Git](https://git-scm.com) e do [uv](https://docs.astral.sh/uv/), que também instala o Python.
+Os comandos são os mesmos no Windows, no macOS e no Linux, exceto onde indicado. Você precisa do [Git](https://git-scm.com) e do [uv](https://docs.astral.sh/uv/), que também instala o Python.
 
 Instalar o uv no Windows (PowerShell):
 
@@ -99,6 +101,16 @@ Se o PowerShell disser que a execução de scripts está desabilitada, use `npm.
 
 ```bash
 uv run pytest
+```
+
+A tela tem os próprios testes, no navegador. Na pasta `web`, depois do `npm ci`:
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
 ```
 
 ## Repetir o estudo
