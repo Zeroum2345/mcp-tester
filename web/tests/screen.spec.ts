@@ -29,6 +29,15 @@ for (const path of ["/", "/design.html"]) {
   }
 }
 
+test("the page never scrolls sideways while the font loads", async ({ page }) => {
+  await page.route("**/*.woff2", (route) => route.abort());
+  await page.goto("/");
+  // Stands for the widest substitute fonts, so the test does not depend on the computer's own.
+  await page.addStyleTag({ content: ".verdict { letter-spacing: 0.1em !important }" });
+  expect(await page.locator(".verdict").evaluate((e) => e.scrollWidth - e.clientWidth)).toBeGreaterThan(0);
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+});
+
 test("every color pair has enough contrast in both themes", async ({ page }) => {
   await page.goto("/design.html");
   await expect(page.locator("[data-ratio]").first()).toBeVisible();

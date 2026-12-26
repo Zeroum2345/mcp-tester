@@ -213,3 +213,4 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 - **Marcus:** asked for one last redesign to refine the site.
 - **AI:** chose what to keep and what to change, and added a link to the source code, which the page did not have.
 - **Skills:** `hallmark` gave the method (what to keep, what to fix) and a checker. Its theme draw and its signature comment in the code were not used.
+- **Where the AI was wrong:** until the font loaded, a wider substitute could make the giant word 27 pixels too wide on a phone. It passed on one computer and failed on GitHub, in the last pull request before publishing. A test now forces that case.
