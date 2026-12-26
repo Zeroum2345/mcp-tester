@@ -14,6 +14,13 @@ In the first study, an official rewrite used about 53% more tokens, and the test
 
 ![Before and after: the same 80 tasks with the current and the new descriptions. The verdict is inconclusive, and version B used 54% more tokens.](docs/images/before-after.png)
 
+## What this project shows
+
+- **AI evaluation:** a paired A/B experiment on tool calling, with separate tuning and test tasks and bootstrap confidence intervals.
+- **Python:** a command-line program with the official MCP SDK and SQLite. It respects rate limits and resumes where it stopped.
+- **Frontend:** a React and TypeScript page with its own design system, responsive and with light and dark modes.
+- **Quality:** pytest and Playwright tests. GitHub Actions checks the page on every pull request and publishes it.
+
 ## What makes it different
 
 Other tools measure how often a model calls the right tool. toolverdict measures whether **your change** made a difference, and says "inconclusive" when the data cannot tell.
@@ -166,9 +173,11 @@ Any API compatible with OpenAI's works. For one that needs a key, copy `.env.exa
 - The interval treats the tasks as a random sample, and each extra model raises the chance of a wrong verdict by luck.
 - The program has run on Windows and Linux with real or simulated models. macOS and Groq have not been tested yet.
 
-## Decisions
+## How I built it with AI
 
-[`docs/decisions.md`](docs/decisions.md) records each decision, the alternatives, what the AI did, what a person decided and where the AI got it wrong. Related research: [a study of 856 tools from 103 MCP servers](https://arxiv.org/abs/2602.14878) about problems in tool descriptions.
+I defined the question, the experiment rules and the security rules, chose among the options at each stage, and approved the test tasks before any test call. Claude Code researched the options, wrote the code, the tests and the test tasks, and proposed the designs.
+
+[`docs/decisions.md`](docs/decisions.md) records each decision, the alternatives, who did what and where the AI got it wrong. Related research: [a study of 856 tools from 103 MCP servers](https://arxiv.org/abs/2602.14878) about problems in tool descriptions.
 
 ## License
 
