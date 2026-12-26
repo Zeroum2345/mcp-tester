@@ -145,3 +145,5 @@ Version A is below the 90% limit in both models, so the setup goes to the test s
 | Publish the study's database in the repository | Only the final numbers | Anyone can check every raw answer. It holds no keys. |
 
 **Known limits:** the AI wrote the test tasks after seeing both pilots and both versions of the descriptions, and one person reviews them. The balance between tools does not follow real usage.
+
+- **Marcus:** approved the 80 test tasks without changes, before any test call. The AI had pointed out three that may be ambiguous: `read-many-5`, `none-15` and `access-4`. They stay as they are.
