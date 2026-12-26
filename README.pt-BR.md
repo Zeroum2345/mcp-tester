@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**[Abrir a demo](https://zeroum2345.github.io/mcp-tester/)**: o resultado real do estudo abaixo, sem instalar nada. A página está em inglês.
+
 **Você reescreveu as descrições das ferramentas do seu servidor MCP. Ajudou, atrapalhou ou não dá para saber?**
 
 O toolverdict responde com um experimento controlado: as mesmas tarefas, nos mesmos modelos, várias vezes, com as descrições atuais (A) e com as novas (B). Cada modelo recebe um veredito com margem de erro, a mudança no custo e as tarefas que pioraram.

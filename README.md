@@ -2,6 +2,8 @@
 
 [Português](README.pt-BR.md)
 
+**[Open the live demo](https://zeroum2345.github.io/mcp-tester/)**: the real result of the study below, with nothing to install.
+
 **You rewrote the descriptions of your MCP tools. Did it help, did it hurt, or can't you tell?**
 
 toolverdict answers with a controlled experiment: the same tasks, on the same models, several times, with the current descriptions (A) and the new ones (B). Each model gets a verdict with a margin of error, the change in cost and the tasks that got worse.

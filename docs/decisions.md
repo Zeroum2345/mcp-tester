@@ -181,3 +181,7 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 | Cite the study of 856 tools without its percentages | Quote them | The session's network blocked the paper, and a search confirmed only its title and size. |
 
 - **Skills:** `hairline-create` made the drawers, and its automatic check approved the frame, both themes and the small size.
+
+**Published on 2026-12-26** at https://zeroum2345.github.io/mcp-tester/. Marcus merged the pull requests and turned on GitHub Pages. At first Pages served the README, because its source was a branch; changing it to GitHub Actions put the page on the air.
+
+**On stand-by, decided by Marcus:** a second study that combines a server with tools that are more alike (first), an intermediate model, and more tasks or repetitions. Everything will be fixed before any test call, and the first study stays published.
