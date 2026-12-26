@@ -150,7 +150,7 @@ Version A is below the 90% limit in both models, so the setup goes to the test s
 
 ### Result (2026-12-26)
 
-Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls per model, all 80 tasks complete. Numbers below come from the report Marcus pasted; the database is not in the repository yet.
+Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls per model, all 80 tasks complete. Every raw answer is in `studies/filesystem/results.db`. The AI recalculated the report and the page data from it, and both match. The digests of both models were recorded, and no call came near the 8,192-token context (largest: 4,145).
 
 | | A (1.0.0) | B (2.6.0) | Difference, 95% CI | Tokens | Verdict |
 |---|---|---|---|---|---|
