@@ -1,0 +1,58 @@
+/* Every design decision that is used more than once. Shown live in design.html. */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and text */
+  --page: light-dark(#ffffff, #10131a);
+  --panel: light-dark(#f4f6fa, #171b24);
+  --line: light-dark(#d3d9e4, #343b4a);
+  --ink: light-dark(#152238, #e8ecf4);
+  --quiet: light-dark(#53607a, #a3adc0);
+
+  /* Outcomes: these colors always mean the same thing and are never decoration */
+  --better: light-dark(#1f5fd0, #6b9cf5);
+  --worse: light-dark(#b84712, #e07b45);
+  --same: light-dark(#7d879b, #8b95a9);
+
+  /* The verdict's band, with white text on it in both themes */
+  --band-improved: #1f5fd0;
+  --band-worse: #b84712;
+  --band-inconclusive: light-dark(#152238, #2b3448);
+  --on-band: #ffffff;
+
+  /* Text: 1rem is 17px here, 16px on a phone */
+  --text-small: 0.9375rem;
+  --text-body: 1rem;
+  --text-lead: 1.1875rem;
+  --text-title: 1.375rem;
+  --text-question: clamp(1.375rem, 3vw, 2.25rem);
+  --text-heading: clamp(1.75rem, 4.2vw, 3.25rem);
+  --text-number: clamp(2.75rem, 8vw, 5.5rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 6rem;
+  --space-section: clamp(4rem, 9vw, 6.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Widths */
+  --width-page: 76rem;
+  --width-text: 44rem;
+
+  /* Motion: only to show a change, and never with reduced motion */
+  --motion-reply: 0.3s ease;
+  --motion-fall: 0.45s cubic-bezier(0.5, 0, 0.9, 0.6);
+  --motion-move: 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --text-lead: 1.125rem;
+  }
+}

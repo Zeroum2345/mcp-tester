@@ -1,14 +1,4 @@
 :root {
-  color-scheme: light dark;
-  --page: light-dark(#ffffff, #10131a);
-  --panel: light-dark(#f4f6fa, #171b24);
-  --line: light-dark(#d3d9e4, #343b4a);
-  --ink: light-dark(#152238, #e8ecf4);
-  --quiet: light-dark(#53607a, #a3adc0);
-  --worse: light-dark(#b84712, #e07b45);
-  --better: light-dark(#1f5fd0, #6b9cf5);
-  --same: light-dark(#7d879b, #8b95a9);
-  --neutral: light-dark(#152238, #2b3448);
   font: 1.0625rem/1.5 "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
@@ -19,14 +9,14 @@ body {
 }
 
 main {
-  padding-bottom: 6rem;
+  padding-bottom: var(--space-8);
   overflow-wrap: anywhere;
 }
 
 .wrap {
-  max-width: 76rem;
+  max-width: var(--width-page);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: var(--gutter);
 }
 
 h1, h2, h3, h4, p, figure, dl, dd {
@@ -35,39 +25,39 @@ h1, h2, h3, h4, p, figure, dl, dd {
 
 h1 {
   grid-column: 1 / -1;
-  font-size: clamp(1.375rem, 3vw, 2.25rem);
+  font-size: var(--text-question);
   line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 h2, h3 {
-  font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+  font-size: var(--text-heading);
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-wrap: balance;
-  margin: clamp(4rem, 9vw, 6.5rem) 0 1.25rem;
+  margin: var(--space-section) 0 var(--space-4);
 }
 
 h4 {
-  font-size: 1rem;
+  font-size: var(--text-body);
   color: var(--quiet);
 }
 
 code, pre {
-  font: 0.9375rem/1.45 ui-monospace, "SF Mono", Consolas, monospace;
+  font: var(--text-small)/1.45 ui-monospace, "SF Mono", Consolas, monospace;
   overflow-wrap: anywhere;
 }
 
 .brand {
-  font-size: 1.25rem;
+  font-size: var(--text-lead);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .lead {
-  max-width: 44rem;
-  font-size: 1.1875rem;
+  max-width: var(--width-text);
+  font-size: var(--text-lead);
 }
 
 .quiet, figcaption, caption {
@@ -77,15 +67,18 @@ code, pre {
 /* The verdict's color fills the screen edge to edge. */
 .field {
   padding-block: 1.5rem clamp(2rem, 4vw, 3rem);
-  color: #ffffff;
-  background: var(--neutral);
+  color: var(--on-band);
+  background: var(--band-inconclusive);
 }
 
-.field.improved { background: #1f5fd0; }
-.field.worse { background: #b84712; }
-article + article { margin-top: 6rem; }
+.field.improved { background: var(--band-improved); }
+.field.worse { background: var(--band-worse); }
+article + article { margin-top: var(--space-8); }
 
 header {
+  /* Above the verdict: the giant word's box reaches over what comes before it. */
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
@@ -94,28 +87,28 @@ header {
 
 .about {
   grid-column: 1 / -1;
-  max-width: 44rem;
+  max-width: var(--width-text);
   margin: calc(-1 * clamp(0.75rem, 2.5vw, 2rem)) 0 1rem;
-  font-size: 1.125rem;
+  font-size: var(--text-lead);
 }
 
-.finding a { color: inherit; }
+a { color: inherit; text-underline-offset: 0.2em; }
 
 .notice {
   max-width: 27rem;
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border: 2px dashed currentColor;
 }
 
 /* --ems is the width of the word at 1em, so it spans the page at any size. */
 .verdict {
   --ems: 4.3;
-  font-size: min(calc((min(100vw, 76rem) - 2 * clamp(1.25rem, 4vw, 3rem)) / var(--ems)), 40vh);
+  font-size: min(calc((min(100vw, var(--width-page)) - 2 * var(--gutter)) / var(--ems)), 40vh);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
   white-space: nowrap;
-  margin: 0 0 1.25rem -0.035em;
+  margin: 0 0 var(--space-4) -0.035em;
 }
 
 .worse .verdict { --ems: 4.5; }
@@ -124,12 +117,12 @@ header {
 .finding {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 1rem 3rem;
-  font-size: 1.25rem;
+  gap: var(--space-4) var(--space-7);
+  font-size: var(--text-lead);
 }
 
 figure {
-  margin: 2rem 0 0;
+  margin: var(--space-6) 0 0;
 }
 
 .before-after h3 {
@@ -141,22 +134,22 @@ figure {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
-  margin-top: 2rem;
+  margin-top: var(--space-6);
 }
 
 .switch button {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: baseline;
-  column-gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  column-gap: var(--space-3);
+  padding: var(--space-4) var(--space-4);
   border: 0;
   font: inherit;
   text-align: left;
   color: var(--ink);
   background: var(--panel);
   cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color var(--motion-reply), color var(--motion-reply);
 }
 
 .switch button:hover { background: var(--line); }
@@ -172,7 +165,7 @@ figure {
 }
 
 .switch strong {
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-size: var(--text-number);
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -205,7 +198,7 @@ figure {
   background: var(--fill) content-box;
   cursor: pointer;
   translate: var(--spot);
-  transition: translate 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+  transition: translate var(--motion-move);
 }
 
 .dot.worse, .ghost.worse, .key .worse { --fill: var(--worse); }
@@ -215,14 +208,14 @@ figure {
 
 .scale {
   display: flex;
-  margin-top: 0.5rem;
+  margin-top: var(--space-2);
   color: var(--quiet);
   font-variant-numeric: tabular-nums;
 }
 
 .scale span {
   flex: 1;
-  padding-top: 0.5rem;
+  padding-top: var(--space-2);
   margin-right: calc(100cqw / 40);
   border-top: 3px solid var(--line);
 }
@@ -230,8 +223,8 @@ figure {
 .key {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin-bottom: 0.25rem;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-1);
   color: var(--ink);
 }
 
@@ -252,17 +245,17 @@ figure {
 }
 
 .picked {
-  margin-top: 1.5rem;
-  padding: 1.25rem;
+  margin-top: var(--space-5);
+  padding: var(--space-4);
   background: var(--panel);
 }
 
 .picked .pair {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .picked-prompt {
-  font-size: 1.375rem;
+  font-size: var(--text-title);
   font-weight: 700;
 }
 
@@ -281,14 +274,14 @@ figure {
 
 .ghost.shown {
   opacity: 0.55;
-  transition: opacity 0.4s 0.8s;
+  transition: opacity var(--motion-reply) 0.8s;
 }
 
 /* The draws behind the margin of error. */
 .heap {
   container-type: inline-size;
   position: relative;
-  padding-top: 2.5rem;
+  padding-top: var(--space-6);
   background: var(--panel);
   overflow: clip;
 }
@@ -369,8 +362,8 @@ figure {
 /* Hidden until the figure is on screen, then the blocks fall and the bar appears. */
 @media (prefers-reduced-motion: no-preference) {
   .heap:not(.play) .blocks i, .heap:not(.play) .interval > * { visibility: hidden; }
-  .play .blocks i { animation: fall 0.45s cubic-bezier(0.5, 0, 0.9, 0.6) backwards; }
-  .play .interval > * { animation: appear 0.5s 2.8s backwards; }
+  .play .blocks i { animation: fall var(--motion-fall) backwards; }
+  .play .interval > * { animation: appear var(--motion-reply) 2.8s backwards; }
 }
 
 @keyframes fall {
@@ -394,8 +387,8 @@ figure {
 
 .bars {
   display: grid;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .bars dt { font-weight: 700; }
@@ -403,14 +396,14 @@ figure {
 .bars i {
   display: block;
   height: 1.5rem;
-  margin: 0.25rem 0;
+  margin: var(--space-1) 0;
   background: var(--same);
 }
 
 .bars :last-child > dd > i { background: var(--ink); }
 
 figcaption {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 table {
@@ -421,12 +414,12 @@ table {
 
 caption {
   text-align: left;
-  padding-bottom: 0.5rem;
+  padding-bottom: var(--space-2);
 }
 
 th, td {
   overflow-wrap: normal;
-  padding: 0.5rem 0 0.5rem 0.75rem;
+  padding: var(--space-2) 0 var(--space-2) var(--space-3);
   text-align: right;
   border-bottom: 1px solid var(--line);
   font-weight: 400;
@@ -450,8 +443,11 @@ summary {
   outline-offset: 2px;
 }
 
+/* The usual blue ring would vanish on the blue band. */
+.field :focus-visible { outline-color: var(--on-band); }
+
 .group > summary {
-  padding: 0.75rem 0;
+  padding: var(--space-3) 0;
   font-weight: 700;
 }
 
@@ -464,26 +460,26 @@ summary {
 }
 
 .task > summary {
-  padding: 0.75rem 0;
-  font-size: 1.1875rem;
+  padding: var(--space-3) 0;
+  font-size: var(--text-lead);
 }
 
 .task > p {
-  margin: 0.25rem 0 1rem;
+  margin: var(--space-1) 0 var(--space-4);
 }
 
-.group .task { margin-left: 1.125rem; }
+.group .task { margin-left: var(--space-4); }
 
 .rates {
   color: var(--quiet);
-  margin-left: 0.75rem;
+  margin-left: var(--space-3);
   white-space: nowrap;
 }
 
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: var(--space-5);
 }
 
 .pair > div {
@@ -493,8 +489,8 @@ summary {
 
 .task .pair {
   background: var(--panel);
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .pair ol {
@@ -504,7 +500,7 @@ summary {
 }
 
 .pair li {
-  padding: 0.625rem 0;
+  padding: var(--space-2) 0;
 }
 
 .pair li + li {
@@ -512,7 +508,7 @@ summary {
 }
 
 .pair pre {
-  margin: 0.25rem 0 0;
+  margin: var(--space-1) 0 0;
   white-space: pre-wrap;
 }
 
@@ -524,8 +520,8 @@ summary {
 .wrong { color: var(--worse); }
 
 .changes dt {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--line);
   font-weight: 700;
 }
@@ -535,24 +531,24 @@ tbody td {
 }
 
 .changes + .group {
-  margin-top: 1.5rem;
+  margin-top: var(--space-5);
 }
 
 .changes dd {
-  margin-top: 0.5rem;
+  margin-top: var(--space-2);
 }
 
 .rules {
-  max-width: 42rem;
-  padding-left: 1.25rem;
+  max-width: var(--width-text);
+  padding-left: var(--space-4);
 }
 
 .rules li {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
 }
 
 tbody tr:first-child > * {
-  font-size: 1.375rem;
+  font-size: var(--text-title);
 }
 
 @media (max-width: 48rem) {
@@ -562,17 +558,16 @@ tbody tr:first-child > * {
 
 @media (max-width: 40rem) {
   :root { font-size: 1rem; }
-  .finding, .lead { font-size: 1.125rem; }
   .dots { --row: var(--narrow); }
   .dot { padding: 1px; }
-  .switch button { padding: 0.75rem; }
+  .switch button { padding: var(--space-3); }
   .group .task { margin-left: 0; }
-  .pair { gap: 0.75rem; }
-  .task .pair { padding: 0.75rem; }
+  .pair { gap: var(--space-3); }
+  .task .pair { padding: var(--space-3); }
   .changes .pair { grid-template-columns: 1fr; }
-  .rates { display: block; margin-left: 1.125rem; }
-  th, td { padding-left: 0.5rem; font-size: 0.9375rem; }
-  tbody tr:first-child > * { font-size: 1.0625rem; }
+  .rates { display: block; margin-left: var(--space-4); }
+  th, td { padding-left: var(--space-2); font-size: var(--text-small); }
+  tbody tr:first-child > * { font-size: var(--text-body); }
 }
 
 @media (prefers-reduced-motion: reduce) {
