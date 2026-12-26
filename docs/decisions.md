@@ -181,3 +181,36 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 | Cite the study of 856 tools without its percentages | Quote them | The session's network blocked the paper, and a search confirmed only its title and size. |
 
 - **Skills:** `hairline-create` made the drawers, and its automatic check approved the frame, both themes and the small size.
+
+**Published on 2026-12-26** at https://zeroum2345.github.io/mcp-tester/. Marcus merged the pull requests and turned on GitHub Pages. At first Pages served the README, because its source was a branch; changing it to GitHub Actions put the page on the air.
+
+**On stand-by, decided by Marcus:** a second study that combines a server with tools that are more alike (first), an intermediate model, and more tasks or repetitions. Everything will be fixed before any test call, and the first study stays published.
+
+## Design system
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Our own small system | The Astryx library with our theme | In a test copy, eight Astryx components took the page from about 76 KB to at least 310 KB compressed, and we found no component there like our two charts. Astryx would make sense for screens full of forms and large tables. |
+| Keep the look, add rules | A new visual identity | The screen worked. The problem was consistency: seven fixed text sizes close to each other, 14 spacing values and verdict colors repeated outside the central place. |
+| Decisions in `web/src/tokens.css`, pieces in `web/src/components/` | One 572-line file | Each piece can be shown and tested alone. |
+| A public page, `design.html`, made of the real components | Storybook, or a document with pictures | It cannot drift from the product, and it adds no tool. |
+| Browser tests with Playwright, for development only | Checking by eye | It measures contrast in both themes and opens every state on a computer and a phone width. |
+
+- **Marcus:** asked for a design system that also shows, in a portfolio, how to build good interfaces with AI. Chose our own system over Astryx.
+- **AI:** measured Astryx, split the screen, wrote the tokens, the page and the tests, and compared the screen before and after.
+- **Where the AI was wrong:** the invisible box of the giant verdict covered the buttons above it, so they could not be clicked on a computer; a test caught it. The dark color samples first showed the light theme, because the build rewrote `light-dark()`; the test passed anyway, and only a screenshot showed it. The test now covers that case.
+- **Skills:** `astryx` started the comparison and was not adopted.
+
+### Last redesign of the screen
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Keep the identity, change the composition | A new theme from the Hallmark skill | The colors, the typeface and the giant verdict had just become the design system. What was weak was the order and the use of space. |
+| Show the changed text right after the verdict, with the changed words marked | Leave it at the end of the page | It is what the experiment tests, and it helps explain why version B uses more tokens. |
+| One page and a model switch that shows both verdicts | One full page per model, stacked | The page went from 10,129 to 4,881 pixels high at 1440 pixels wide. The address (`#m1`) keeps the model. |
+| Headings beside their text or chart | Everything in one column | It uses the empty right half and shortens the page. |
+
+- **Marcus:** asked for one last redesign to refine the site.
+- **AI:** chose what to keep and what to change, and added a link to the source code, which the page did not have.
+- **Skills:** `hallmark` gave the method (what to keep, what to fix) and a checker. Its theme draw and its signature comment in the code were not used.
+- **Where the AI was wrong:** until the font loaded, a wider substitute could make the giant word 27 pixels too wide on a phone. It passed on one computer and failed on GitHub, in the last pull request before publishing. A test now forces that case.

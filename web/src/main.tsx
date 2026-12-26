@@ -1,7 +1,9 @@
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { NoResult } from "./components/NoResult";
 import type { Result } from "./result";
+import "./tokens.css";
 import "./style.css";
 
 const root = createRoot(document.getElementById("root")!);
@@ -13,11 +15,7 @@ try {
 } catch {
   root.render(
     <main className="wrap">
-      <h1>No result to show</h1>
-      <p>
-        This page reads <code>result.json</code>, and it is missing or damaged. Create it with{" "}
-        <code>toolverdict export</code> and reload.
-      </p>
+      <NoResult />
     </main>,
   );
 }
