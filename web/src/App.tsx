@@ -1,4 +1,4 @@
-import { type CSSProperties, Fragment, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, Fragment, type ReactNode, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import type { Answer, Both, Model, Result, Row, Totals, Version } from "./result";
 
 const VERSIONS: Version[] = ["A", "B"];
@@ -92,7 +92,7 @@ function ModelResult(props: { model: Model; result: Result; id: string; children
       {model.versions && (
         <div className="wrap">
           <BeforeAfter model={model} versions={model.versions} result={result} />
-          <Difference model={model} repetitions={result.repetitions} />
+          <Margin model={model} repetitions={result.repetitions} />
           <section>
             <h3>{worse.length ? `${tasks(worse.length)} got worse` : "No task got worse"}</h3>
             <TaskList rows={worse} firstOpen />
@@ -129,6 +129,24 @@ function Explanation({ model, result }: { model: Model; result: Result }) {
 
 const side = (n: number) => (n < 0 ? "worse" : n > 0 ? "better" : "same");
 
+/** True from the moment 40% of the element has been on screen. */
+function useSeen(ref: RefObject<HTMLElement | null>) {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        setSeen(true);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, [ref]);
+  return seen;
+}
+
 /** The same squares under A and under B: each one slides to how often its task was right. */
 function BeforeAfter(props: { model: Model; versions: Both<Totals>; result: Result }) {
   const { model, versions, result } = props;
@@ -140,39 +158,29 @@ function BeforeAfter(props: { model: Model; versions: Both<Totals>; result: Resu
   const figure = useRef<HTMLElement>(null);
   const touched = useRef(false);
 
-  // Play the change once, when the squares come into view, unless the reader chose first.
+  const seen = useSeen(figure);
+
+  // Play the change once, unless the reader chose a version first.
   useEffect(() => {
-    let timer = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        timer = window.setTimeout(() => touched.current || setVersion("B"), 1100);
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(figure.current!);
-    return () => {
-      observer.disconnect();
-      clearTimeout(timer);
-    };
-  }, []);
+    if (!seen) return;
+    const timer = setTimeout(() => touched.current || setVersion("B"), 1100);
+    return () => clearTimeout(timer);
+  }, [seen]);
 
   const columns = repetitions + 1;
   // Squares that move go on top of the ones that stay.
   const rows = [...model.rows].sort((x, y) => Math.abs(x.diff) - Math.abs(y.diff));
-  const place = (v: Version) => {
-    const height = Array<number>(columns).fill(0);
-    const spots = rows.map((r) => {
-      const column = Math.round(r.rate[v] * repetitions);
-      return { column, index: height[column]++ };
-    });
-    return { spots, tallest: Math.max(...height) };
+  const height = { A: Array<number>(columns).fill(0), B: Array<number>(columns).fill(0) };
+  const place = (r: Row, at: Version, stack: Version) => {
+    const column = Math.round(r.rate[at] * repetitions);
+    return { "--column": column, "--index": height[stack][column]++ } as CSSProperties;
   };
-  const places = { A: place("A"), B: place("B") };
+  const spots = rows.map((r) => ({ A: place(r, "A", "A"), B: place(r, "B", "B") }));
+  // Outlines stand on top of B's squares, in the column where each moved task was with A.
+  const left = rows.filter((r) => r.diff !== 0).map((r) => ({ r, spot: place(r, "A", "B") }));
   const size = {
     "--columns": columns,
-    "--tallest": Math.max(places.A.tallest, places.B.tallest),
+    "--tallest": Math.max(...height.A, ...height.B),
     "--wide": Math.round(28 / columns),
     "--narrow": Math.max(2, Math.round(15 / columns)),
   } as CSSProperties;
@@ -209,20 +217,24 @@ function BeforeAfter(props: { model: Model; versions: Both<Totals>; result: Resu
           aria-label={`The model picked the right tool in ${percent(versions.A.tool)} of the runs with A and ${percent(versions.B.tool)} with B. Every task is listed below.`}
         >
           <div className="dots" style={size}>
-            {rows.map((r, i) => {
-              const { column, index } = places[version].spots[i];
-              return (
-                <button
-                  key={r.id}
-                  type="button"
-                  tabIndex={-1}
-                  title={r.prompt}
-                  className={`dot ${side(r.diff)} ${picked === r ? "on" : ""}`}
-                  style={{ "--column": column, "--index": index } as CSSProperties}
-                  onClick={() => setPicked(r)}
-                />
-              );
-            })}
+            {left.map(({ r, spot }) => (
+              <i
+                key={r.id}
+                className={`ghost ${side(r.diff)} ${version === "B" ? "shown" : ""}`}
+                style={spot}
+              />
+            ))}
+            {rows.map((r, i) => (
+              <button
+                key={r.id}
+                type="button"
+                tabIndex={-1}
+                title={r.prompt}
+                className={`dot ${side(r.diff)} ${picked === r ? "on" : ""}`}
+                style={spots[i][version]}
+                onClick={() => setPicked(r)}
+              />
+            ))}
           </div>
           <div className="scale">
             {Array.from({ length: columns }, (_, n) => (
@@ -233,7 +245,14 @@ function BeforeAfter(props: { model: Model; versions: Both<Totals>; result: Resu
           </div>
         </div>
         <figcaption>
-          <Key />
+          <span className="key">
+            {(["worse", "same", "better"] as const).map((name) => (
+              <span key={name} className={name}>
+                {rows.filter((r) => side(r.diff) === name).length} {KEY[name]}
+              </span>
+            ))}
+            <span className="was">Where it was with A</span>
+          </span>
           Right answers per task. Pick a square to read what the model did.
         </figcaption>
       </figure>
@@ -242,15 +261,7 @@ function BeforeAfter(props: { model: Model; versions: Both<Totals>; result: Resu
   );
 }
 
-function Key() {
-  return (
-    <span className="key">
-      <span className="worse">Got worse</span>
-      <span className="same">No change</span>
-      <span className="better">Improved</span>
-    </span>
-  );
-}
+const KEY = { worse: "got worse", same: "did not change", better: "improved" };
 
 function Picked({ row }: { row: Row | null }) {
   if (!row) return null;
@@ -262,13 +273,46 @@ function Picked({ row }: { row: Row | null }) {
   );
 }
 
-/** One square per task, placed by B minus A, on the same scale as the margin of error. */
-function Difference({ model, repetitions }: { model: Model; repetitions: number }) {
-  const [picked, setPicked] = useState<Row | null>(null);
-  const columns = Array.from({ length: 2 * repetitions + 1 }, (_, i) => i - repetitions);
-  const position = (diff: number) =>
-    `${((diff * repetitions + repetitions + 0.5) / columns.length) * 100}%`;
-  const count = (name: string) => model.rows.filter((r) => side(r.diff) === name).length;
+const DRAWS = 400;
+
+/** The draws behind the margin of error, redone here for show; the margin itself is in the file. */
+function draw(model: Model, repetitions: number) {
+  const n = model.rows.length;
+  const unit = 1 / (n * repetitions); // the smallest step the average can take
+  const changes = model.rows.map((r) => Math.round(r.diff * repetitions));
+  let state = 42; // fixed, so everyone sees the same picture
+  const random = () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 2 ** 32;
+  };
+  const sums = Array.from({ length: DRAWS }, () => {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += changes[Math.floor(random() * n)];
+    return sum;
+  });
+  const lowest = Math.min(0, model.low! / unit, ...sums);
+  const highest = Math.max(0, model.high! / unit, ...sums);
+  const pad = Math.max(3, (highest - lowest) * 0.18);
+  const start = Math.floor(lowest - pad);
+  const perBin = Math.ceil((highest + pad - start) / 90);
+  const bins = Math.ceil((highest + pad - start + 1) / perBin);
+  const height = Array<number>(bins).fill(0);
+  const dots = sums.map((sum) => {
+    const bin = Math.floor((sum - start) / perBin);
+    // Half a step of slack, so rounding never fades a block that sits right on the edge.
+    const outside = sum < model.low! / unit - 0.5 || sum > model.high! / unit + 0.5;
+    return { bin, index: height[bin]++, sum, outside };
+  });
+  const position = (value: number) => `${((value / unit - start + 0.5) / (bins * perBin)) * 100}%`;
+  return { dots, bins, tallest: Math.max(...height), position };
+}
+
+/** Where the margin of error comes from: averages of tasks drawn at random pile up around B - A. */
+function Margin({ model, repetitions }: { model: Model; repetitions: number }) {
+  const { dots, bins, tallest, position } = useMemo(() => draw(model, repetitions), [model, repetitions]);
+  const [plays, setPlays] = useState(0);
+  const figure = useRef<HTMLElement>(null);
+  const seen = useSeen(figure);
   const [low, high, diff] = [model.low!, model.high!, model.diff!];
   const reading = low > 0 ? "stays above zero" : high < 0 ? "stays below zero" : "includes zero";
 
@@ -276,53 +320,53 @@ function Difference({ model, repetitions }: { model: Model; repetitions: number 
     <section>
       <h3>The margin of error {reading}</h3>
       <p className="lead">
-        Squares now show how many points each task gained or lost with B. The bar is the average,{" "}
-        {points(diff)}, with its margin of error, {points(low)} to {points(high)}. A verdict needs
-        the whole bar on one side of the dashed line.
+        Would other tasks give the same answer? Each block draws {model.rows.length} of these tasks
+        at random, with repeats, and marks their average change. The bar holds the middle 95%. A
+        verdict needs the whole bar on one side of the dashed line.
       </p>
-      <figure>
-        <div className="sides" aria-hidden="true">
-          <span>{count("worse")} worse</span>
-          <span>{count("same")} the same</span>
-          <span>{count("better")} better</span>
-        </div>
+      <figure ref={figure}>
         <div
-          className="plot"
+          key={plays}
+          className={`heap ${seen ? "play" : ""}`}
           role="img"
-          aria-label={`${tasks(count("worse"))} got worse, ${count("same")} stayed the same and ${count("better")} improved. Average difference ${points(diff)} points, margin of error from ${points(low)} to ${points(high)}. Every task is listed below.`}
+          aria-label={`Average change ${points(diff)} points, margin of error from ${points(low)} to ${points(high)}. It ${reading}.`}
         >
-          <div className="columns">
-            {columns.map((n) => (
-              <div key={n} className={`column ${side(n)}`}>
-                <div className="stack">
-                  {model.rows
-                    .filter((r) => Math.round(r.diff * repetitions) === n)
-                    .map((r) => (
-                      <button
-                        key={r.id}
-                        type="button"
-                        tabIndex={-1}
-                        title={r.prompt}
-                        className={picked === r ? "square on" : "square"}
-                        onClick={() => setPicked(r)}
-                      />
-                    ))}
-                </div>
-                <span className="tick">{signed((n / repetitions) * 100, 0)}</span>
-              </div>
+          <div className="blocks" style={{ "--bins": bins, "--tallest": tallest } as CSSProperties}>
+            {dots.map((dot, i) => (
+              <i
+                key={i}
+                className={`${side(dot.sum)} ${dot.outside ? "outside" : ""}`}
+                style={
+                  {
+                    "--bin": dot.bin,
+                    "--index": dot.index,
+                    animationDelay: `${Math.round(2400 * Math.sqrt(i / DRAWS))}ms`,
+                  } as CSSProperties
+                }
+              />
             ))}
           </div>
           <div className="interval">
-            <i className="zero" style={{ left: position(0) }} />
             <i
               className="range"
               style={{ left: position(low), right: `calc(100% - ${position(high)})` }}
             />
             <i className="mean" style={{ left: position(diff) }} />
+            <span style={{ left: position(low) }}>{points(low)}</span>
+            <span style={{ left: position(high) }}>{points(high)}</span>
+          </div>
+          <div className="zero" style={{ left: position(0) }}>
+            <span>No change</span>
           </div>
         </div>
+        <figcaption>
+          Average change in percentage points: {points(diff)}. The picture shows {DRAWS} draws; the
+          margin was calculated with 10,000. Faded blocks fall outside it.{" "}
+          <button type="button" className="replay" onClick={() => setPlays(plays + 1)}>
+            Play again
+          </button>
+        </figcaption>
       </figure>
-      <Picked row={picked} />
     </section>
   );
 }
@@ -353,6 +397,20 @@ function Comparison({ a, b }: { a: Totals; b: Totals }) {
           ? "Both versions used about the same tokens"
           : `Version B used ${Math.abs(extra)}% ${extra > 0 ? "more" : "fewer"} tokens`}
       </h3>
+      <dl className="bars">
+        {VERSIONS.map((v) => {
+          const { tokens } = v === "A" ? a : b;
+          return (
+            <div key={v}>
+              <dt>{NAMES[v]}</dt>
+              <dd>
+                <i style={{ width: `${(tokens / Math.max(a.tokens, b.tokens, 1)) * 100}%` }} />
+                {tokens.toLocaleString("en")} tokens
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
       <table>
         <caption>Only the first row decides the verdict. The others are context.</caption>
         <thead>

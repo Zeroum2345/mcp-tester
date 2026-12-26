@@ -8,8 +8,6 @@
   --worse: light-dark(#b84712, #e07b45);
   --better: light-dark(#1f5fd0, #6b9cf5);
   --same: light-dark(#7d879b, #8b95a9);
-  --worse-field: light-dark(#fbeae1, #2e211c);
-  --better-field: light-dark(#e4edfc, #1a2540);
   --neutral: light-dark(#152238, #2b3448);
   font: 1.0625rem/1.5 "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
   color: var(--ink);
@@ -181,6 +179,12 @@ figure {
   height: calc(round(up, var(--tallest) / var(--row), 1) * var(--size));
 }
 
+.dot, .ghost {
+  --spot:
+    calc(var(--column) * 100cqw / var(--columns) + mod(var(--index), var(--row)) * var(--size))
+    calc(round(down, var(--index) / var(--row), 1) * var(--size) * -1);
+}
+
 .dot {
   position: absolute;
   bottom: 0;
@@ -191,14 +195,12 @@ figure {
   border: 0;
   background: var(--fill) content-box;
   cursor: pointer;
-  translate:
-    calc(var(--column) * 100cqw / var(--columns) + mod(var(--index), var(--row)) * var(--size))
-    calc(round(down, var(--index) / var(--row), 1) * var(--size) * -1);
+  translate: var(--spot);
   transition: translate 0.9s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
-.dot.worse, .key .worse { --fill: var(--worse); }
-.dot.better, .key .better { --fill: var(--better); }
+.dot.worse, .ghost.worse, .key .worse { --fill: var(--worse); }
+.dot.better, .ghost.better, .key .better { --fill: var(--better); }
 .dot.same, .key .same { --fill: var(--same); }
 .dot:hover, .dot.on { background-color: var(--ink); }
 
@@ -233,6 +235,13 @@ figure {
   background: var(--fill);
 }
 
+/* Two classes, to win over the filled swatches above. */
+.key .was::before {
+  box-sizing: border-box;
+  border: 2px solid var(--quiet);
+  background: none;
+}
+
 .picked {
   margin-top: 1.5rem;
   padding: 1.25rem;
@@ -248,93 +257,76 @@ figure {
   font-weight: 700;
 }
 
-.sides {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
+.ghost {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: calc(var(--size) - 4px);
+  height: calc(var(--size) - 4px);
+  margin: 2px;
+  border: 2px solid var(--fill);
+  opacity: 0;
+  translate: var(--spot);
 }
 
-.sides :nth-child(2) { text-align: center; }
-.sides :last-child { text-align: right; }
+.ghost.shown {
+  opacity: 0.55;
+  transition: opacity 0.4s 0.8s;
+}
 
-.plot {
+/* The draws behind the margin of error. */
+.heap {
+  container-type: inline-size;
+  position: relative;
+  padding-top: 2.5rem;
   background: var(--panel);
+  overflow: clip;
 }
 
-.columns {
-  display: flex;
+.blocks {
+  --width: calc(100cqw / var(--bins));
+  --height: min(var(--width), 18rem / var(--tallest));
+  position: relative;
+  height: calc(var(--tallest) * var(--height));
 }
 
-.column {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-top: 1.5rem;
+.blocks i {
+  position: absolute;
+  left: calc(var(--bin) * var(--width));
+  bottom: calc(var(--index) * var(--height));
+  width: var(--width);
+  height: var(--height);
+  border: solid var(--panel);
+  border-width: 1px 1px 0 0;
+  box-sizing: border-box;
+  background: var(--fill);
 }
 
-.column.worse { background: var(--worse-field); --fill: var(--worse); }
-.column.better { background: var(--better-field); --fill: var(--better); }
-.column.same { --fill: var(--same); }
-
-.stack {
-  display: flex;
-  flex-wrap: wrap-reverse;
-  justify-content: center;
-  padding: 0 4%;
-}
-
-/* The padding is part of the hit area; only the inner square is painted. */
-.square {
-  width: 26px;
-  height: 26px;
-  padding: 2px;
-  border: 0;
-  background: var(--fill) content-box;
-  cursor: pointer;
-}
-
-.square.on {
-  background: var(--ink) content-box;
-}
-
-.tick {
-  padding: 0.5rem 0;
-  text-align: center;
-  font-size: 0.9375rem;
-  color: var(--quiet);
-  font-variant-numeric: tabular-nums;
-}
+.blocks .better { --fill: var(--better); }
+.blocks .worse { --fill: var(--worse); }
+.blocks .same { --fill: var(--same); }
+.blocks .outside { opacity: 0.4; }
 
 .interval {
   position: relative;
-  height: 3rem;
+  height: 4.5rem;
   border-top: 1px solid var(--line);
 }
 
-.interval i {
+.interval > * {
   position: absolute;
 }
 
-.zero {
-  top: 0;
-  bottom: 0;
-  border-left: 2px dashed var(--same);
-  translate: -1px;
-}
-
 .range {
-  top: calc(50% - 5px);
+  top: 1.125rem;
   height: 10px;
   min-width: 2px;
   background: var(--ink);
 }
 
 .mean {
-  top: calc(50% - 11px);
+  top: calc(1.125rem - 6px);
   width: 22px;
   height: 22px;
   box-sizing: border-box;
@@ -343,6 +335,70 @@ figure {
   background: var(--ink);
   translate: -50%;
 }
+
+.interval span {
+  top: 2.375rem;
+  translate: -50%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.zero {
+  position: absolute;
+  inset-block: 2.25rem 0;
+  border-left: 2px dashed var(--ink);
+  translate: -1px;
+}
+
+.zero span {
+  position: absolute;
+  bottom: 100%;
+  translate: -50%;
+  white-space: nowrap;
+}
+
+/* Hidden until the figure is on screen, then the blocks fall and the bar appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .heap:not(.play) .blocks i, .heap:not(.play) .interval > * { visibility: hidden; }
+  .play .blocks i { animation: fall 0.45s cubic-bezier(0.5, 0, 0.9, 0.6) backwards; }
+  .play .interval > * { animation: appear 0.5s 2.8s backwards; }
+}
+
+@keyframes fall {
+  from { transform: translateY(-14rem); opacity: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+.replay {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.bars {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.bars dt { font-weight: 700; }
+
+.bars i {
+  display: block;
+  height: 1.5rem;
+  margin: 0.25rem 0;
+  background: var(--same);
+}
+
+.bars :last-child > dd > i { background: var(--ink); }
 
 figcaption {
   margin-top: 1rem;
@@ -506,16 +562,14 @@ tbody tr:first-child > * {
   .task .pair { padding: 0.75rem; }
   .changes .pair { grid-template-columns: 1fr; }
   .rates { display: block; margin-left: 1.125rem; }
-  .square { width: 17px; height: 17px; padding: 1px; }
-  .tick { font-size: 0.8125rem; }
   th, td { padding-left: 0.5rem; font-size: 0.9375rem; }
   tbody tr:first-child > * { font-size: 1.0625rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot, .switch button { transition: none; }
+  .dot, .ghost.shown, .switch button { transition: none; }
 }
 
 @media (forced-colors: active) {
-  .dot, .square, .range, .mean, .key span::before { forced-color-adjust: none; }
+  .dot, .blocks i, .bars i, .range, .mean, .key span::before { forced-color-adjust: none; }
 }

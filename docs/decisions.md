@@ -89,3 +89,19 @@ Marcus asked to update the frontend before running the pilot, and to make it str
 - **AI:** redesigned the screen and checked it in a browser, at desktop and phone widths, in light and dark mode, for every verdict and for missing data.
 - **Where the AI got it wrong:** on phones, the table first broke words in the middle. The screenshots showed it, and it was fixed.
 - **Skill:** `design-taste-frontend` suggested opening the answer next to its source, which replaced the jump down the page. Its suggested font was not used, to keep the page's identity.
+
+### Charts (2026-12-26)
+
+Marcus asked where animation and richer design would fit, above all in the charts, and approved the improvements below.
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Show the margin of error being built: 400 draws pile up around the average change | A still bar | It is the hardest idea on the page and the one that supports the verdict. The bar itself still comes from the 10,000 draws made in Python. |
+| The pile replaces the second chart of squares, on its own zoomed scale | Keep both charts | Two charts of the same squares confused more than they showed. How many tasks improved or got worse moved to the first chart's legend. |
+| Outlines mark where each moved task was with A | Only the movement | The change stays readable after the animation ends. |
+| Tokens as two still bars; no motion on the verdict or on the answers | Animate everything | Motion is used only where it explains something. |
+| No isometric line drawings for data | Hairline figures as charts | Perspective distorts sizes. One is planned as an illustration for the README. |
+
+- **AI:** one block sat alone at zero, which looked like a defect. A check with 200,000 draws matched Python's margin, so the block is chance and the seed was not changed to hide it.
+- **Where the AI got it wrong:** the "No change" label was cut off on phones. The screenshots showed it, and it was fixed.
+- **Skill:** `hairline-create` was used only to judge whether its style fits; nothing was built with it.
