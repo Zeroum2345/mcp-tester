@@ -219,3 +219,5 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 
 - **Marcus:** asked for a better opening and pointed out that the page is not a demo, because it only shows results. The link now says "See the results of the study".
 - **AI:** put what the project does and what the study found before the picture, explained in one sentence what MCP servers are for, added the browser tests, and removed a claim that everything works the same on macOS, which has not been tested.
+- **Marcus:** asked for a review from a recruiter's point of view and edited both READMEs with the sections on what the project shows and how it was built with AI, drafted by the AI.
+- **AI:** cut the first picture down to the verdict, so the text below it appears sooner.
