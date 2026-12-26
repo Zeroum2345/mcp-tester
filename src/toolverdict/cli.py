@@ -69,6 +69,13 @@ def cmd_report(args) -> int:
     return 0
 
 
+def cmd_export(args) -> int:
+    data = verdict.export(store.connect(args.db), Experiment(args.experiment))
+    args.out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Test result saved to {args.out}")
+    return 0
+
+
 def report(db, exp, group) -> None:
     for model in exp.config.models:
         result = verdict.compare(exp, model, store.load_calls(db, exp.id, model), group)
@@ -88,13 +95,17 @@ def main(argv=None) -> int:
         ("import", cmd_import, "list the server's tools and save them to tools.json"),
         ("run", cmd_run, "run (or resume) the experiment and show the report"),
         ("report", cmd_report, "show the report for what is already saved"),
+        ("export", cmd_export, "save the test result as JSON for the before-and-after screen"),
     ):
         command = commands.add_parser(name, help=text)
         command.add_argument("experiment", type=Path, help="path to experiment.toml")
         command.set_defaults(function=function)
         if name != "import":
-            command.add_argument("--group", choices=("test", "tuning"), default="test")
             command.add_argument("--db", default="toolverdict.db")
+        if name in ("run", "report"):
+            command.add_argument("--group", choices=("test", "tuning"), default="test")
+        if name == "export":
+            command.add_argument("--out", type=Path, default="result.json")
         if name == "run":
             command.add_argument("--yes", action="store_true", help="skip the confirmation")
     args = parser.parse_args(argv)

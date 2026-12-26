@@ -188,3 +188,28 @@ def test_context_that_may_overflow_is_refused(exp):
     exp.config.models[0].context_tokens = 1200
     with pytest.raises(ValueError, match="context"):
         runner.check_model(exp, exp.config.models[0])
+
+
+def test_export_has_every_test_task_and_no_tuning(exp, db, sent):
+    model = exp.config.models[0]
+    with pytest.raises(ValueError, match="nothing to export"):
+        verdict.export(db, exp)
+    run(db, exp)
+    runner.run_model(db, exp, model, "tuning", lambda *_: None)
+    data = json.loads(json.dumps(verdict.export(db, exp)))
+    result = data["models"][0]
+    assert result["simulated"] and result["verdict"] == "inconclusive"
+    assert [r["id"] for r in result["rows"]] == ["find", "read", "thanks"]
+    assert (data["test_tasks"], data["tuning_tasks"]) == (3, 1)
+    assert "search_issues, query" in [c["where"] for c in data["changes"]]
+    for row in result["rows"]:
+        for v in "AB":
+            answers = row["answers"][v]
+            assert row["rate"][v] == pytest.approx(sum(a["right"] for a in answers) / 3)
+
+
+def test_export_describes_invalid_answers(exp, db, sent):
+    sent.reply = lambda r: httpx2.Response(400, json={"error": {"code": "tool_use_failed"}})
+    run(db, exp)
+    answer = verdict.export(db, exp)["models"][0]["rows"][0]["answers"]["A"][0]
+    assert answer == {"right": False, "invalid": True, "calls": [], "text": ""}

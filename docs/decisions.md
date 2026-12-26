@@ -31,3 +31,26 @@
 - `ponytail` (ultra): cut the plan and postponed the API.
 - `research-codebase`: produced the code documentation in `research/`.
 - Page-reading agents: helped with the SDK and the competitors; they could not open Groq, Ollama or arXiv, which the session's network blocked. Ollama's documentation was read on GitHub.
+
+## Stage 2: before-and-after screen (2026-12-26)
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Static page that reads a `result.json` written by `toolverdict export` | FastAPI backend | The same build serves local use and the public demo, with no server and no keys. |
+| One square per task, on the same scale as the margin of error | Bar chart of A and B averages | The task is the statistical unit, so the picture shows the evidence itself and the tasks that got worse. |
+| Partial results stay visible, marked "So far" and inconclusive | Hide them until the run ends | Hiding would leave the user guessing. The risk is reading too much into them early. |
+| Blue for better and orange for worse | Green and red | Easier to tell apart with color blindness. Position and text carry the same information. |
+| Tuning tasks are counted on the page but not exported | Export everything | Only test tasks support the verdict. |
+
+**Dependencies:** `react`, `react-dom`, `vite` and `typescript` (chosen stack, plus the React types), and the Atkinson Hyperlegible Next font, bundled so the page loads nothing from other sites. No chart library: the plot is HTML and CSS.
+
+### Who did what
+
+- **Marcus:** asked to start the screen.
+- **AI:** designed and wrote the screen and the export, and checked it in a browser at desktop and phone widths, in light and dark mode.
+- **Where the AI got it wrong:** a long text without spaces broke the page width, and the first orange was slightly below the 4.5 contrast minimum. The browser checks caught both, and they were fixed.
+
+### Skills
+
+- `frontend-design`: pushed for one memorable element, the plot, and a quiet page around it.
+- `dataviz`: supplied the color checks and the rule that every value in the plot must also be readable as text.

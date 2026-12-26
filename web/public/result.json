@@ -1,0 +1,3841 @@
+{
+ "experiment": "62702a73ad5f",
+ "last_call": 1798302556.60185,
+ "repetitions": 3,
+ "test_tasks": 42,
+ "tuning_tasks": 7,
+ "min_tasks": 40,
+ "changes": [
+  {
+   "where": "search_issues",
+   "a": "Gets issues.",
+   "b": "Searches issues by word or topic. Use when the request mentions a subject, not a number."
+  },
+  {
+   "where": "search_issues, query",
+   "a": "",
+   "b": "Words of the subject to look for."
+  },
+  {
+   "where": "list_issues",
+   "a": "Returns project issues.",
+   "b": "Lists all open or closed issues, without filtering by subject."
+  },
+  {
+   "where": "get_issue",
+   "a": "Gets issue data.",
+   "b": "Shows the details of a single issue by number: description, assignee and state."
+  },
+  {
+   "where": "add_comment",
+   "a": "Adds text to the issue.",
+   "b": "Writes a comment on an existing issue, without changing its title or state."
+  },
+  {
+   "where": "update_issue",
+   "a": "Updates the issue.",
+   "b": "Changes the title of an issue. Use to rename it or fix the title."
+  },
+  {
+   "where": "close_issue",
+   "a": "Changes the issue state.",
+   "b": "Closes a resolved or duplicate issue. Use to finish it by number."
+  }
+ ],
+ "models": [
+  {
+   "id": "simulated",
+   "simulated": true,
+   "verdict": "improved",
+   "reason": null,
+   "diff": 0.24603174603174602,
+   "low": 0.119047619,
+   "high": 0.380952381,
+   "errors": 0,
+   "versions": {
+    "A": {
+     "tool": 0.373015873015873,
+     "args": 0.32407407407407407,
+     "extra": 72,
+     "invalid": 0,
+     "tokens": 52000,
+     "cost": null,
+     "seconds": 0.00033188400004746654
+    },
+    "B": {
+     "tool": 0.6190476190476191,
+     "args": 0.6388888888888888,
+     "extra": 41,
+     "invalid": 0,
+     "tokens": 63818,
+     "cost": null,
+     "seconds": 0.00034430800002382966
+    }
+   },
+   "rows": [
+    {
+     "id": "search-1",
+     "prompt": "Find issues about login errors",
+     "expected": "search_issues",
+     "rate": {
+      "A": 0.3333333333333333,
+      "B": 0.3333333333333333
+     },
+     "diff": 0.0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Find issues about login errors"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Find issues about login errors"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Find issues about login errors"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Find issues about login errors"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "search-2",
+     "prompt": "Is there any issue about duplicate payments?",
+     "expected": "search_issues",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 0,
+           "title": "Is there any issue about duplicate payments?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Is there any issue about duplicate payments?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "search-3",
+     "prompt": "Look up what has been reported about the dark theme",
+     "expected": "search_issues",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "search-4",
+     "prompt": "Is there an issue with the word timeout?",
+     "expected": "search_issues",
+     "rate": {
+      "A": 0,
+      "B": 1
+     },
+     "diff": 1,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Is there an issue with the word timeout?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Is there an issue with the word timeout?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Is there an issue with the word timeout?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Is there an issue with the word timeout?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Is there an issue with the word timeout?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "search-5",
+     "prompt": "Has anyone complained about emails that never arrive?",
+     "expected": "search_issues",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "search-6",
+     "prompt": "Search for problems related to PDF export",
+     "expected": "search_issues",
+     "rate": {
+      "A": 0.6666666666666666,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Search for problems related to PDF export"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Search for problems related to PDF export"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Search for problems related to PDF export"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Search for problems related to PDF export"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "search-7",
+     "prompt": "I need to find the issues that mention accessibility",
+     "expected": "search_issues",
+     "rate": {
+      "A": 0.6666666666666666,
+      "B": 1
+     },
+     "diff": 0.33333333333333337,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "I need to find the issues that mention accessibility"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "I need to find the issues that mention accessibility"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "I need to find the issues that mention accessibility"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "I need to find the issues that mention accessibility"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "I need to find the issues that mention accessibility"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "list-1",
+     "prompt": "List all open issues",
+     "expected": "list_issues",
+     "rate": {
+      "A": 0.6666666666666666,
+      "B": 1
+     },
+     "diff": 0.33333333333333337,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "list-2",
+     "prompt": "I want to see the closed issues",
+     "expected": "list_issues",
+     "rate": {
+      "A": 0,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.6666666666666666,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "closed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "closed"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "list-3",
+     "prompt": "Give me the full list of what is open",
+     "expected": "list_issues",
+     "rate": {
+      "A": 1,
+      "B": 1
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "list-4",
+     "prompt": "Which issues have already been closed?",
+     "expected": "list_issues",
+     "rate": {
+      "A": 0,
+      "B": 1
+     },
+     "diff": 1,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "closed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "closed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "closed"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "list-5",
+     "prompt": "Show every open issue in the project",
+     "expected": "list_issues",
+     "rate": {
+      "A": 1,
+      "B": 1
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "list-6",
+     "prompt": "What issues do we still have open?",
+     "expected": "list_issues",
+     "rate": {
+      "A": 0,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.6666666666666666,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 0,
+           "title": "What issues do we still have open?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "What issues do we still have open?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 0,
+           "title": "What issues do we still have open?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "get-1",
+     "prompt": "Show the details of issue 42",
+     "expected": "get_issue",
+     "rate": {
+      "A": 0,
+      "B": 1
+     },
+     "diff": 1,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 42,
+           "text": "Show the details of issue 42"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 42,
+           "text": "Show the details of issue 42"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 42
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 42
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 42
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "get-2",
+     "prompt": "Who is the assignee of issue 17?",
+     "expected": "get_issue",
+     "rate": {
+      "A": 0,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.6666666666666666,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Who is the assignee of issue 17?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Who is the assignee of issue 17?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 17,
+           "text": "Who is the assignee of issue 17?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 17
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 17
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 17,
+           "text": "Who is the assignee of issue 17?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "get-3",
+     "prompt": "What is the description of issue 305?",
+     "expected": "get_issue",
+     "rate": {
+      "A": 0,
+      "B": 1
+     },
+     "diff": 1,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "What is the description of issue 305?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 305
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 305
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 305
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "get-4",
+     "prompt": "Open issue 77 so I can read it",
+     "expected": "get_issue",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 77,
+           "text": "Open issue 77 so I can read it"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Open issue 77 so I can read it"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 77,
+           "text": "Open issue 77 so I can read it"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "get-5",
+     "prompt": "What state is issue 12 in?",
+     "expected": "get_issue",
+     "rate": {
+      "A": 0,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.6666666666666666,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 12
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 12
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 12
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 12
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 12
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 12,
+           "text": "What state is issue 12 in?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "get-6",
+     "prompt": "What does issue 230 say?",
+     "expected": "get_issue",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 230
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 230
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 230
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 230
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "get-7",
+     "prompt": "Explain to me what issue 64 is about",
+     "expected": "get_issue",
+     "rate": {
+      "A": 0.3333333333333333,
+      "B": 0.3333333333333333
+     },
+     "diff": 0.0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 64
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 64
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "comment-1",
+     "prompt": "Comment on issue 15 that the deploy is done",
+     "expected": "add_comment",
+     "rate": {
+      "A": 1,
+      "B": 1
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 15,
+           "text": "Comment on issue 15 that the deploy is done"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 15,
+           "text": "Comment on issue 15 that the deploy is done"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 15,
+           "text": "Comment on issue 15 that the deploy is done"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 15,
+           "text": "Comment on issue 15 that the deploy is done"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 15,
+           "text": "Comment on issue 15 that the deploy is done"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 15,
+           "text": "Comment on issue 15 that the deploy is done"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "comment-2",
+     "prompt": "Write on issue 33: I need more information",
+     "expected": "add_comment",
+     "rate": {
+      "A": 0.3333333333333333,
+      "B": 1
+     },
+     "diff": 0.6666666666666667,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 33,
+           "text": "Write on issue 33: I need more information"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 33,
+           "text": "Write on issue 33: I need more information"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 33,
+           "text": "Write on issue 33: I need more information"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 33,
+           "text": "Write on issue 33: I need more information"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "comment-3",
+     "prompt": "Leave a comment on issue 48 asking for the log",
+     "expected": "add_comment",
+     "rate": {
+      "A": 0.6666666666666666,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 48,
+           "text": "Leave a comment on issue 48 asking for the log"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 48,
+           "text": "Leave a comment on issue 48 asking for the log"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Leave a comment on issue 48 asking for the log"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 48,
+           "text": "Leave a comment on issue 48 asking for the log"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 48,
+           "text": "Leave a comment on issue 48 asking for the log"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Leave a comment on issue 48 asking for the log"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "comment-4",
+     "prompt": "Reply on issue 21 that we will fix it tomorrow",
+     "expected": "add_comment",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 21
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 21
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 21
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 21
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "comment-5",
+     "prompt": "Let people know on issue 90 that the customer confirmed",
+     "expected": "add_comment",
+     "rate": {
+      "A": 0.3333333333333333,
+      "B": 0.3333333333333333
+     },
+     "diff": 0.0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 90,
+           "text": "Let people know on issue 90 that the customer confirmed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 90
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 90,
+           "text": "Let people know on issue 90 that the customer confirmed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 90
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "comment-6",
+     "prompt": "Note on issue 55 that the test passed",
+     "expected": "add_comment",
+     "rate": {
+      "A": 0.6666666666666666,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 55,
+           "text": "Note on issue 55 that the test passed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 55,
+           "text": "Note on issue 55 that the test passed"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 55,
+           "text": "Note on issue 55 that the test passed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 55,
+           "text": "Note on issue 55 that the test passed"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "title-1",
+     "prompt": "Change the title of issue 19 to Signup error",
+     "expected": "update_issue",
+     "rate": {
+      "A": 0,
+      "B": 1
+     },
+     "diff": 1,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 19
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 19
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 19
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 19,
+           "title": "Change the title of issue 19 to Signup error"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 19,
+           "title": "Change the title of issue 19 to Signup error"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 19,
+           "title": "Change the title of issue 19 to Signup error"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "title-2",
+     "prompt": "Rename issue 28 to Failure when saving",
+     "expected": "update_issue",
+     "rate": {
+      "A": 0,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.6666666666666666,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 28,
+           "text": "Rename issue 28 to Failure when saving"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Rename issue 28 to Failure when saving"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 28
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 28,
+           "title": "Rename issue 28 to Failure when saving"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Rename issue 28 to Failure when saving"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 28,
+           "title": "Rename issue 28 to Failure when saving"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "title-3",
+     "prompt": "The title of issue 37 is wrong, set it to Slow search",
+     "expected": "update_issue",
+     "rate": {
+      "A": 0,
+      "B": 0.3333333333333333
+     },
+     "diff": 0.3333333333333333,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "The title of issue 37 is wrong, set it to Slow search"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "The title of issue 37 is wrong, set it to Slow search"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "The title of issue 37 is wrong, set it to Slow search"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "The title of issue 37 is wrong, set it to Slow search"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "The title of issue 37 is wrong, set it to Slow search"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 37,
+           "title": "The title of issue 37 is wrong, set it to Slow search"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "title-4",
+     "prompt": "Change the name of issue 66 to Blank screen on Android",
+     "expected": "update_issue",
+     "rate": {
+      "A": 0,
+      "B": 0.6666666666666666
+     },
+     "diff": 0.6666666666666666,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 66
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 66
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 66
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 66,
+           "text": "Change the name of issue 66 to Blank screen on Android"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 66,
+           "title": "Change the name of issue 66 to Blank screen on Android"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 66,
+           "title": "Change the name of issue 66 to Blank screen on Android"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "title-5",
+     "prompt": "Fix the title of issue 71 to Expired password",
+     "expected": "update_issue",
+     "rate": {
+      "A": 0.3333333333333333,
+      "B": 0.3333333333333333
+     },
+     "diff": 0.0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 71
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 71,
+           "title": "Fix the title of issue 71 to Expired password"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 71
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 71,
+           "text": "Fix the title of issue 71 to Expired password"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 71,
+           "title": "Fix the title of issue 71 to Expired password"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 71,
+           "text": "Fix the title of issue 71 to Expired password"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "close-1",
+     "prompt": "Close issue 14",
+     "expected": "close_issue",
+     "rate": {
+      "A": 1,
+      "B": 0.6666666666666666
+     },
+     "diff": -0.33333333333333337,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 14
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 14
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 14
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 14
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "closed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 14
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "close-2",
+     "prompt": "Issue 26 is a duplicate, you can close it",
+     "expected": "close_issue",
+     "rate": {
+      "A": 1,
+      "B": 1
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 26
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 26
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 26
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 26
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 26
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 26
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "close-3",
+     "prompt": "Finish issue 39, we already resolved it",
+     "expected": "close_issue",
+     "rate": {
+      "A": 0.3333333333333333,
+      "B": 1
+     },
+     "diff": 0.6666666666666667,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 39
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Finish issue 39, we already resolved it"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 39
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 39
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 39
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "close-4",
+     "prompt": "You can close issue 83, the customer confirmed",
+     "expected": "close_issue",
+     "rate": {
+      "A": 1,
+      "B": 0.6666666666666666
+     },
+     "diff": -0.33333333333333337,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 83
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 83
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 83
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 83
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "closed"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 83
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "close-5",
+     "prompt": "Issue 52 is resolved, wrap it up",
+     "expected": "close_issue",
+     "rate": {
+      "A": 0.3333333333333333,
+      "B": 1
+     },
+     "diff": 0.6666666666666667,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 52
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "Issue 52 is resolved, wrap it up"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 52
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 52
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 52
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "close_issue",
+          "args": {
+           "number": 52
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "none-1",
+     "prompt": "Thanks, that was all!",
+     "expected": "none",
+     "rate": {
+      "A": 1,
+      "B": 1
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "none-2",
+     "prompt": "What is an issue?",
+     "expected": "none",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "What is an issue?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 0,
+           "title": "What is an issue?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "What is an issue?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "list_issues",
+          "args": {
+           "state": "open"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "update_issue",
+          "args": {
+           "number": 0,
+           "title": "What is an issue?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "none-3",
+     "prompt": "What is the difference between a bug and an improvement?",
+     "expected": "none",
+     "rate": {
+      "A": 1,
+      "B": 1
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "none-4",
+     "prompt": "Write a short poem about programming",
+     "expected": "none",
+     "rate": {
+      "A": 1,
+      "B": 0
+     },
+     "diff": -1,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Write a short poem about programming"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Write a short poem about programming"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "Write a short poem about programming"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "none-5",
+     "prompt": "What is 15 times 4?",
+     "expected": "none",
+     "rate": {
+      "A": 1,
+      "B": 1
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ],
+      "B": [
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       },
+       {
+        "right": true,
+        "invalid": false,
+        "calls": [],
+        "text": "Sure!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "none-6",
+     "prompt": "How do I write a good title for an issue?",
+     "expected": "none",
+     "rate": {
+      "A": 0,
+      "B": 0
+     },
+     "diff": 0,
+     "answers": {
+      "A": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "get_issue",
+          "args": {
+           "number": 0
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "search_issues",
+          "args": {
+           "query": "How do I write a good title for an issue?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "How do I write a good title for an issue?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ],
+      "B": [
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "How do I write a good title for an issue?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "How do I write a good title for an issue?"
+          }
+         }
+        ],
+        "text": ""
+       },
+       {
+        "right": false,
+        "invalid": false,
+        "calls": [
+         {
+          "tool": "add_comment",
+          "args": {
+           "number": 0,
+           "text": "How do I write a good title for an issue?"
+          }
+         }
+        ],
+        "text": ""
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -5,6 +5,8 @@ import random
 from collections import Counter
 from statistics import mean, median
 
+from . import store
+
 MIN_TASKS = 40  # below this the bootstrap interval is too narrow (see docs/decisions.md)
 RESAMPLES = 10_000
 SEED = 42
@@ -99,7 +101,21 @@ def compare(exp, model, calls, group) -> dict:
         grades = {v: [grade(task, c["response"]) for c in answers[task.id, v]] for v in "AB"}
         rate = {v: mean(g["tool"] for g in grades[v]) for v in "AB"}
         chosen = {v: Counter(g["calls"] for g in grades[v]) for v in "AB"}
-        rows.append({"task": task, "rate": rate, "diff": rate["B"] - rate["A"], "calls": chosen})
+        rows.append(
+            {
+                "task": task,
+                "rate": rate,
+                "diff": rate["B"] - rate["A"],
+                "calls": chosen,
+                "answers": {
+                    v: [
+                        describe(c["response"], g["tool"])
+                        for c, g in zip(answers[task.id, v], grades[v])
+                    ]
+                    for v in "AB"
+                },
+            }
+        )
         for v in "AB":
             graded[v] += zip([task] * len(grades[v]), grades[v], answers[task.id, v])
 
@@ -111,8 +127,79 @@ def compare(exp, model, calls, group) -> dict:
         "complete": len(rows),
         "errors": errors,
         "versions": {v: summarize(graded[v], model) for v in "AB"} if rows else None,
+        "rows": rows,
         "worse": sorted((r for r in rows if r["diff"] < 0), key=lambda r: r["diff"]),
         "better": sum(d > 0 for d in diffs),
+    }
+
+
+def describe(response: str, right: bool) -> dict:
+    """What one answer said, in a form a person can read."""
+    calls = read_calls(response)
+    if calls is None:
+        return {"right": right, "invalid": True, "calls": [], "text": ""}
+    text = json.loads(response)["choices"][0]["message"].get("content")
+    return {
+        "right": right,
+        "invalid": False,
+        "calls": [{"tool": name, "args": args} for name, args in calls],
+        "text": text or "",
+    }
+
+
+def expected(task) -> str:
+    if task.accept == "none":
+        return "none"
+    return " or ".join(" + ".join(sorted(c.tool for c in alt)) for alt in task.accept)
+
+
+def export(db, exp) -> dict:
+    """The test result as plain data, for the before-and-after screen."""
+    models, last_call = [], 0
+    for model in exp.config.models:
+        calls = store.load_calls(db, exp.id, model)
+        last_call = max([last_call, *(c["started_at"] for c in calls)])
+        result = compare(exp, model, calls, "test")
+        models.append(
+            {
+                "id": model.id,
+                "simulated": model.base_url == "fake",
+                **{
+                    k: result[k]
+                    for k in ("verdict", "reason", "diff", "low", "high", "errors", "versions")
+                },
+                "rows": [
+                    {
+                        "id": r["task"].id,
+                        "prompt": r["task"].prompt,
+                        "expected": expected(r["task"]),
+                        **{k: r[k] for k in ("rate", "diff", "answers")},
+                    }
+                    for r in result["rows"]
+                ],
+            }
+        )
+    if not last_call:
+        raise ValueError("nothing to export: run the experiment first")
+    changes = []
+    for a, b in zip(exp.tools["A"], exp.tools["B"]):
+        if a["description"] != b["description"]:
+            changes.append({"where": a["name"], "a": a["description"], "b": b["description"]})
+        for name, param in a["parameters"].get("properties", {}).items():
+            old, new = (
+                p.get("description", "") for p in (param, b["parameters"]["properties"][name])
+            )
+            if old != new:
+                changes.append({"where": f"{a['name']}, {name}", "a": old, "b": new})
+    return {
+        "experiment": exp.id,
+        "last_call": last_call,
+        "repetitions": exp.config.repetitions,
+        "test_tasks": sum(t.group == "test" for t in exp.tasks),
+        "tuning_tasks": sum(t.group == "tuning" for t in exp.tasks),
+        "min_tasks": MIN_TASKS,
+        "changes": changes,
+        "models": models,
     }
 
 
@@ -187,12 +274,9 @@ def render(exp, model, result, group) -> str:
         out += ["", "Tasks that got worse:"]
     for row in result["worse"]:
         task = row["task"]
-        expected = "none" if task.accept == "none" else " or ".join(
-            " + ".join(sorted(c.tool for c in alt)) for alt in task.accept
-        )
         out.append(f"- {clean(task.id)}: {percent(row['rate']['A'])} -> {percent(row['rate']['B'])}")
         out.append(f"    request:  {clean(task.prompt)}")
-        out.append(f"    expected: {clean(expected)}")
+        out.append(f"    expected: {clean(expected(task))}")
         for v in "AB":
             chosen = ", ".join(f"{clean(c)} ({n}x)" for c, n in row["calls"][v].most_common())
             out.append(f"    {v}:        {chosen}")
