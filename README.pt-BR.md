@@ -2,15 +2,24 @@
 
 [English](README.md)
 
-**[Abrir a demo](https://zeroum2345.github.io/mcp-tester/)**: o resultado real do estudo abaixo, sem instalar nada. A página está em inglês.
+**Descubra se as novas descrições das suas ferramentas ajudam mesmo os modelos de IA ou só custam mais.**
 
-[Ver o design system](https://zeroum2345.github.io/mcp-tester/design.html), com todos os estados da tela funcionando.
+Modelos de IA usam ferramentas, como ler um arquivo ou consultar uma agenda, por meio de servidores MCP. Eles escolhem a ferramenta lendo a descrição dela, então reescrever esse texto pode ajudar ou atrapalhar.
 
-**Você reescreveu as descrições das ferramentas do seu servidor MCP. Ajudou, atrapalhou ou não dá para saber?**
+O toolverdict responde com um experimento controlado. Ele dá as mesmas tarefas aos mesmos modelos, várias vezes, com as descrições atuais (A) e com as novas (B). Cada modelo recebe um veredito: melhorou, piorou ou inconclusivo. Junto vêm a margem de erro, a mudança no custo e as tarefas que pioraram.
 
-O toolverdict responde com um experimento controlado: as mesmas tarefas, nos mesmos modelos, várias vezes, com as descrições atuais (A) e com as novas (B). Cada modelo recebe um veredito com margem de erro, a mudança no custo e as tarefas que pioraram.
+No primeiro estudo, uma reescrita oficial usou cerca de 53% mais tokens, e o teste não conseguiu mostrar que ela ajudou.
+
+**[Ver os resultados do estudo](https://zeroum2345.github.io/mcp-tester/)**, em inglês, ou [o design system da página](https://zeroum2345.github.io/mcp-tester/design.html).
 
 ![Antes e depois: as mesmas 80 tarefas com as descrições atuais e as novas. O veredito é inconclusivo, e a versão B usou 54% mais tokens.](docs/images/before-after.png)
+
+## O que este projeto mostra
+
+- **Avaliação de IA:** um experimento A/B pareado sobre o uso de ferramentas, com tarefas de ajuste e de teste separadas e intervalos de confiança por bootstrap.
+- **Python:** um programa de linha de comando com o SDK oficial de MCP e SQLite. Ele respeita limites de uso e continua de onde parou.
+- **Frontend:** uma página em React e TypeScript com design system próprio, responsiva e com modos claro e escuro.
+- **Qualidade:** testes com pytest e Playwright. O GitHub Actions confere a página em cada pull request e a publica.
 
 ## O diferencial
 
@@ -43,7 +52,7 @@ Todas as respostas brutas estão em [`studies/filesystem/results.db`](studies/fi
 
 ## Como rodar
 
-Funciona do mesmo jeito no Windows, no macOS e no Linux. Você precisa do [Git](https://git-scm.com) e do [uv](https://docs.astral.sh/uv/), que também instala o Python.
+Os comandos são os mesmos no Windows, no macOS e no Linux, exceto onde indicado. Você precisa do [Git](https://git-scm.com) e do [uv](https://docs.astral.sh/uv/), que também instala o Python.
 
 Instalar o uv no Windows (PowerShell):
 
@@ -101,6 +110,16 @@ Se o PowerShell disser que a execução de scripts está desabilitada, use `npm.
 uv run pytest
 ```
 
+A tela tem os próprios testes, no navegador. Na pasta `web`, depois do `npm ci`:
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
 ## Repetir o estudo
 
 Leva cerca de 40 minutos em uma RTX 5070 de 12 GB. Instale o [Ollama](https://ollama.com) e feche-o se estiver aberto. Depois, abra com um contexto maior, porque o padrão pode cortar pedidos longos.
@@ -154,9 +173,11 @@ Serve qualquer API compatível com a da OpenAI. Se ela precisar de chave, copie 
 - O intervalo trata as tarefas como uma amostra aleatória, e cada modelo a mais aumenta a chance de um veredito errado por acaso.
 - O programa já rodou no Windows e no Linux, com modelos reais ou simulados. O macOS e o Groq ainda não foram testados.
 
-## Decisões
+## Como construí com IA
 
-O arquivo [`docs/decisions.md`](docs/decisions.md), em inglês, registra cada decisão, as alternativas, o que a IA fez, o que uma pessoa decidiu e onde a IA errou. Pesquisa relacionada: [um estudo com 856 ferramentas de 103 servidores MCP](https://arxiv.org/abs/2602.14878) sobre problemas nas descrições.
+Eu defini a pergunta, as regras do experimento e as de segurança, escolhi entre as opções em cada etapa e aprovei as tarefas de teste antes de qualquer chamada de teste. O Claude Code pesquisou as opções, escreveu o código, os testes e as tarefas de teste, e propôs os designs.
+
+O arquivo [`docs/decisions.md`](docs/decisions.md), em inglês, registra cada decisão, as alternativas, quem fez o quê e onde a IA errou. Pesquisa relacionada: [um estudo com 856 ferramentas de 103 servidores MCP](https://arxiv.org/abs/2602.14878) sobre problemas nas descrições.
 
 ## Licença
 

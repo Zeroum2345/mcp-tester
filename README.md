@@ -2,15 +2,24 @@
 
 [Português](README.pt-BR.md)
 
-**[Open the live demo](https://zeroum2345.github.io/mcp-tester/)**: the real result of the study below, with nothing to install.
+**Find out whether new tool descriptions really help AI models, or only cost more.**
 
-[See its design system](https://zeroum2345.github.io/mcp-tester/design.html), with every state of the screen live.
+AI models use tools, such as reading a file or searching a calendar, through MCP servers. They choose a tool by reading its description, so rewriting that text can help or hurt.
 
-**You rewrote the descriptions of your MCP tools. Did it help, did it hurt, or can't you tell?**
+toolverdict answers with a controlled experiment. It gives the same tasks to the same models, several times, with the current descriptions (A) and with the new ones (B). Each model gets a verdict: improved, got worse or inconclusive. With it come the margin of error, the change in cost and the tasks that got worse.
 
-toolverdict answers with a controlled experiment: the same tasks, on the same models, several times, with the current descriptions (A) and the new ones (B). Each model gets a verdict with a margin of error, the change in cost and the tasks that got worse.
+In the first study, an official rewrite used about 53% more tokens, and the test could not show that it helped.
+
+**[See the results of the study](https://zeroum2345.github.io/mcp-tester/)**, or [the design system of that page](https://zeroum2345.github.io/mcp-tester/design.html).
 
 ![Before and after: the same 80 tasks with the current and the new descriptions. The verdict is inconclusive, and version B used 54% more tokens.](docs/images/before-after.png)
+
+## What this project shows
+
+- **AI evaluation:** a paired A/B experiment on tool calling, with separate tuning and test tasks and bootstrap confidence intervals.
+- **Python:** a command-line program with the official MCP SDK and SQLite. It respects rate limits and resumes where it stopped.
+- **Frontend:** a React and TypeScript page with its own design system, responsive and with light and dark modes.
+- **Quality:** pytest and Playwright tests. GitHub Actions checks the page on every pull request and publishes it.
 
 ## What makes it different
 
@@ -43,7 +52,7 @@ Every raw answer is in [`studies/filesystem/results.db`](studies/filesystem).
 
 ## Run it
 
-It works the same on Windows, macOS and Linux. You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/), which also installs Python.
+The commands are the same on Windows, macOS and Linux, except where noted. You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/), which also installs Python.
 
 Install uv on Windows (PowerShell):
 
@@ -101,6 +110,16 @@ If PowerShell says that running scripts is disabled, use `npm.cmd` instead of `n
 uv run pytest
 ```
 
+The screen has its own browser tests. In the `web` folder, after `npm ci`:
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
 ## Repeat the study
 
 It takes about 40 minutes on an RTX 5070 with 12 GB. Install [Ollama](https://ollama.com) and quit it if it is open. Then start it with a larger context, because the default can cut long prompts.
@@ -154,9 +173,11 @@ Any API compatible with OpenAI's works. For one that needs a key, copy `.env.exa
 - The interval treats the tasks as a random sample, and each extra model raises the chance of a wrong verdict by luck.
 - The program has run on Windows and Linux with real or simulated models. macOS and Groq have not been tested yet.
 
-## Decisions
+## How I built it with AI
 
-[`docs/decisions.md`](docs/decisions.md) records each decision, the alternatives, what the AI did, what a person decided and where the AI got it wrong. Related research: [a study of 856 tools from 103 MCP servers](https://arxiv.org/abs/2602.14878) about problems in tool descriptions.
+I defined the question, the experiment rules and the security rules, chose among the options at each stage, and approved the test tasks before any test call. Claude Code researched the options, wrote the code, the tests and the test tasks, and proposed the designs.
+
+[`docs/decisions.md`](docs/decisions.md) records each decision, the alternatives, who did what and where the AI got it wrong. Related research: [a study of 856 tools from 103 MCP servers](https://arxiv.org/abs/2602.14878) about problems in tool descriptions.
 
 ## License
 
