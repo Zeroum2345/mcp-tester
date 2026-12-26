@@ -83,6 +83,7 @@ code, pre {
   color: var(--on-band);
   background: var(--band-inconclusive);
   transition: background-color var(--motion-reply);
+  overflow-x: clip; /* Until the font loads, a wider one may draw the giant word. */
 }
 
 .field.improved { background: var(--band-improved); }
