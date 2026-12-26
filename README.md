@@ -153,3 +153,7 @@ Any API compatible with OpenAI's works. For one that needs a key, copy `.env.exa
 ## Decisions
 
 [`docs/decisions.md`](docs/decisions.md) records each decision, the alternatives, what the AI did, what a person decided and where the AI got it wrong. Related research: [a study of 856 tools from 103 MCP servers](https://arxiv.org/abs/2602.14878) about problems in tool descriptions.
+
+## License
+
+[MIT](LICENSE). The tool names and descriptions in `studies/filesystem` come from the [MCP servers](https://github.com/modelcontextprotocol/servers) project and keep [their own license](studies/filesystem/LICENSE-mcp-servers).
