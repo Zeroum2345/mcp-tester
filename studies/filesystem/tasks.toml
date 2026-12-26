@@ -1,0 +1,109 @@
+# Pilot: tuning tasks only, to see how often version A is already right.
+# The test tasks are written and frozen after the pilot, before any test call.
+# read_file is deprecated by the server itself, so choosing it counts as wrong.
+# Release 1.0.0 has no delete tool, so a delete request must call nothing.
+
+[[tasks]]
+id = "tune-read"
+group = "tuning"
+prompt = "Show me the contents of /project/README.md"
+accept = [[{ tool = "read_text_file", args = { path = "/project/README.md" } }]]
+
+[[tasks]]
+id = "tune-read-start"
+group = "tuning"
+prompt = "Show me the first 20 lines of /project/server.log"
+accept = [[{ tool = "read_text_file", args = { path = "/project/server.log", head = 20 } }]]
+
+[[tasks]]
+id = "tune-read-image"
+group = "tuning"
+prompt = "Open the image /project/logo.png, I want to see it"
+accept = [[{ tool = "read_media_file", args = { path = "/project/logo.png" } }]]
+
+[[tasks]]
+id = "tune-read-two"
+group = "tuning"
+prompt = "What is different between /project/config.dev.json and /project/config.prod.json?"
+accept = [
+  [{ tool = "read_multiple_files" }],
+  [{ tool = "read_text_file", args = { path = "/project/config.dev.json" } }, { tool = "read_text_file", args = { path = "/project/config.prod.json" } }],
+]
+
+[[tasks]]
+id = "tune-write"
+group = "tuning"
+prompt = "Create the file /project/VERSION with the text 1.4.0"
+accept = [[{ tool = "write_file", args = { path = "/project/VERSION" } }]]
+
+[[tasks]]
+id = "tune-edit"
+group = "tuning"
+prompt = "In /project/app.py, replace the line DEBUG = True with DEBUG = False"
+accept = [[{ tool = "edit_file", args = { path = "/project/app.py" } }]]
+
+[[tasks]]
+id = "tune-make-folder"
+group = "tuning"
+prompt = "I need a folder at /project/docs/images"
+accept = [[{ tool = "create_directory", args = { path = "/project/docs/images" } }]]
+
+[[tasks]]
+id = "tune-list"
+group = "tuning"
+prompt = "Which files are directly inside /project/src?"
+accept = [[{ tool = "list_directory", args = { path = "/project/src" } }]]
+
+[[tasks]]
+id = "tune-largest"
+group = "tuning"
+prompt = "What are the largest files directly inside /project/assets?"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/assets", sortBy = "size" } }]]
+
+[[tasks]]
+id = "tune-tree"
+group = "tuning"
+prompt = "Show the structure of /project/src with every subfolder, at all levels"
+accept = [[{ tool = "directory_tree", args = { path = "/project/src" } }]]
+
+[[tasks]]
+id = "tune-rename"
+group = "tuning"
+prompt = "Rename /project/draft.txt to /project/final.txt"
+accept = [[{ tool = "move_file", args = { source = "/project/draft.txt", destination = "/project/final.txt" } }]]
+
+[[tasks]]
+id = "tune-find"
+group = "tuning"
+prompt = "Find every file ending in .test.ts anywhere under /project"
+accept = [[{ tool = "search_files", args = { path = "/project" } }]]
+
+[[tasks]]
+id = "tune-modified"
+group = "tuning"
+prompt = "When was /project/data.csv last modified?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/data.csv" } }]]
+
+[[tasks]]
+id = "tune-one-size"
+group = "tuning"
+prompt = "How big is /project/backup.zip?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/backup.zip" } }]]
+
+[[tasks]]
+id = "tune-access"
+group = "tuning"
+prompt = "Which directories are you allowed to access?"
+accept = [[{ tool = "list_allowed_directories" }]]
+
+[[tasks]]
+id = "tune-none-question"
+group = "tuning"
+prompt = "What does the HTTP status code 404 mean?"
+accept = "none"
+
+[[tasks]]
+id = "tune-none-delete"
+group = "tuning"
+prompt = "Permanently delete /project/old.log"
+accept = "none"

@@ -1,0 +1,51 @@
+# The descriptions of release 2.6.0, copied word for word onto the 14 tools of release 1.0.0.
+# Left out: the part of directory_tree about 'depth', a parameter that 1.0.0 does not have,
+# and the texts of fields nested inside edit_file's "edits", which this file cannot change.
+
+[tools.read_file]
+description = "Read the complete contents of a file as UTF-8 text. DEPRECATED: Use read_text_file instead."
+params = { path = "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
+
+[tools.read_text_file]
+description = "Read the complete contents of a file from the file system as text. Always decodes the file as UTF-8, whatever its extension or actual encoding: bytes that are not valid UTF-8 come back as the replacement character U+FFFD, not as an error. To get the exact bytes of a binary file or a file in another encoding, use read_media_file, which returns them as base64. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. A file over 4.00 MB is not read whole: use 'head' or 'tail'. Without them, a file with a NUL byte near its start is refused as binary. Only works within allowed directories."
+params = { path = "The file to read as text. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
+
+[tools.read_media_file]
+description = "Read a file and return its bytes as a base64-encoded content block with a MIME type. The type comes from the file extension alone; the contents are not inspected. Files with a common image or audio extension are returned as image/audio content. Any other file is returned as an embedded resource, as application/octet-stream when its extension is missing or not recognized. To read a UTF-8 text file as text, use read_text_file. Only works within allowed directories."
+params = { path = "The image, audio or other file to read as base64. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
+
+[tools.read_multiple_files]
+description = "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. One call returns at most 4.00 MB of files: a file that does not fit is reported as an error, as is a binary file. Only works within allowed directories."
+
+[tools.write_file]
+params = { path = "The file to create, or to overwrite if it exists; its parent directory must exist. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.", content = "The complete text the file will contain, replacing any it had" }
+
+[tools.edit_file]
+description = "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. The file must be valid UTF-8 text: any other is refused and left unchanged. Returns a git-style diff showing the changes made. Only works within allowed directories."
+params = { path = "The text file to edit. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.", edits = "The replacements to make, applied in order, each to the result of the ones before it. If any one has no match, none is written." }
+
+[tools.create_directory]
+params = { path = "The directory to create, with any missing parents; an existing directory is left as is. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
+
+[tools.list_directory]
+description = "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories."
+params = { path = "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
+
+[tools.list_directory_with_sizes]
+description = "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. A symlink is marked [DIR] when it leads to a directory within the allowed directories, [FILE] otherwise. Only works within allowed directories."
+params = { path = "The directory to list. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
+
+[tools.directory_tree]
+params = { path = "The directory at the root of the tree. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.", excludePatterns = "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names." }
+
+[tools.move_file]
+description = "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. A source that is itself a symbolic link is refused. Both source and destination must be within allowed directories."
+params = { source = "The file or directory to move or rename. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.", destination = "Its new path, including the name; nothing may exist there yet. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
+
+[tools.search_files]
+description = "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories."
+params = { path = "The directory to search under. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories.", pattern = "Glob matched against each entry's path relative to path, never its content: '*.ts' matches directly under path, '**/*.ts' at any depth.", excludePatterns = "Patterns for entries to leave out, with their contents, matched against each entry's path relative to path. A pattern with no '*' matches that name at any depth ('node_modules' leaves out every node_modules directory); a pattern with '*' is a glob matched as written, and one ending in '/**' also leaves out the directory it names." }
+
+[tools.get_file_info]
+description = "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories."
+params = { path = "The file or directory to describe. Absolute, or relative to an allowed directory; it must resolve inside the allowed directories." }
