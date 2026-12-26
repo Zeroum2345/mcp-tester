@@ -1,4 +1,5 @@
 import { type Page, expect, test } from "@playwright/test";
+import { wordDiff } from "../src/components/wordDiff";
 
 const STATES = {
   Improved: "Improved",
@@ -38,9 +39,9 @@ test("every color pair has enough contrast in both themes", async ({ page }) => 
       least: Number(e.getAttribute("data-least")),
     })),
   );
-  expect(pairs).toHaveLength(26);
+  expect(pairs).toHaveLength(28);
   // The dark half must really be dark, not a copy of the light one.
-  expect(pairs.slice(13).map((p) => p.ratio)).not.toEqual(pairs.slice(0, 13).map((p) => p.ratio));
+  expect(pairs.slice(14).map((p) => p.ratio)).not.toEqual(pairs.slice(0, 14).map((p) => p.ratio));
   expect(pairs.filter((p) => !(p.ratio >= p.least))).toEqual([]);
 });
 
@@ -51,6 +52,22 @@ test("every state shows its verdict and fits the screen", async ({ page }) => {
     await expect(page.locator(".verdict")).toHaveText(verdict);
     expect(await overflow(page), state).toBeLessThanOrEqual(0);
   }
+});
+
+test("picking a model changes the whole page and its address", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /qwen3:1.7b/ }).click();
+  await expect(page.getByRole("heading", { name: "14 tasks got worse" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: /qwen3:1.7b/ })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the words that changed are marked, and the texts stay whole", () => {
+  const { a, b } = wordDiff("Read a file as text.", "Read one file as plain text.");
+  const only = (parts: typeof a) => parts.filter((p) => p.changed).map((p) => p.text.trim());
+  expect(only(a)).toEqual(["a"]);
+  expect(only(b)).toEqual(["one", "plain"]);
+  expect(b.map((p) => p.text).join("")).toBe("Read one file as plain text.");
 });
 
 test("the squares move from A to B", async ({ page }) => {

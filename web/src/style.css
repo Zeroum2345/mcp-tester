@@ -9,7 +9,6 @@ body {
 }
 
 main {
-  padding-bottom: var(--space-8);
   overflow-wrap: anywhere;
 }
 
@@ -25,6 +24,7 @@ h1, h2, h3, h4, p, figure, dl, dd {
 
 h1 {
   grid-column: 1 / -1;
+  margin-top: var(--space-5);
   font-size: var(--text-question);
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -32,6 +32,7 @@ h1 {
 }
 
 h2, h3 {
+  min-width: 0;
   font-size: var(--text-heading);
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -55,6 +56,18 @@ code, pre {
   letter-spacing: -0.02em;
 }
 
+/* A heading with its explanation beside it, or the explanation with its chart. */
+.intro, .split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-4) var(--space-7);
+}
+
+.intro, .split { margin-top: var(--space-section); }
+.intro > :is(h2, h3), .split > h2 { margin-block: 0; }
+.split h3 { margin-top: 0; }
+.split > figure { margin-top: 0; }
+
 .lead {
   max-width: var(--width-text);
   font-size: var(--text-lead);
@@ -66,14 +79,14 @@ code, pre {
 
 /* The verdict's color fills the screen edge to edge. */
 .field {
-  padding-block: 1.5rem clamp(2rem, 4vw, 3rem);
+  padding-block: var(--space-5) var(--space-7);
   color: var(--on-band);
   background: var(--band-inconclusive);
+  transition: background-color var(--motion-reply);
 }
 
 .field.improved { background: var(--band-improved); }
 .field.worse { background: var(--band-worse); }
-article + article { margin-top: var(--space-8); }
 
 header {
   /* Above the verdict: the giant word's box reaches over what comes before it. */
@@ -82,13 +95,13 @@ header {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
-  gap: clamp(1.5rem, 4vw, 3rem) 2rem;
+  gap: var(--space-4) var(--space-6);
 }
 
 .about {
   grid-column: 1 / -1;
   max-width: var(--width-text);
-  margin: calc(-1 * clamp(0.75rem, 2.5vw, 2rem)) 0 1rem;
+  margin-bottom: var(--space-4);
   font-size: var(--text-lead);
 }
 
@@ -103,7 +116,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 /* --ems is the width of the word at 1em, so it spans the page at any size. */
 .verdict {
   --ems: 4.3;
-  font-size: min(calc((min(100vw, var(--width-page)) - 2 * var(--gutter)) / var(--ems)), 40vh);
+  font-size: min(calc(min(100vw - 2 * var(--gutter), var(--width-page)) / var(--ems)), 40vh);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -125,9 +138,31 @@ figure {
   margin: var(--space-6) 0 0;
 }
 
-.before-after h3 {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+.models { display: grid; gap: var(--space-2); }
+
+.models button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid currentColor;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
 }
+
+.models button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.models button[aria-pressed="true"] {
+  color: var(--band-inconclusive);
+  background: var(--on-band);
+  border-color: var(--on-band);
+}
+
+:is(.models, .switch) button:active { opacity: 0.8; }
 
 /* The switch is also the headline number of each version. */
 .switch {
@@ -519,12 +554,45 @@ summary {
 .right { color: var(--better); }
 .wrong { color: var(--worse); }
 
-.changes dt {
+.changes { margin-top: var(--space-6); }
+
+.changes > div + div {
   margin-top: var(--space-5);
   padding-top: var(--space-5);
   border-top: 1px solid var(--line);
-  font-weight: 700;
 }
+
+.changes .pair { gap: 2px; }
+
+.changes .pair > div {
+  padding: var(--space-4);
+  background: var(--panel);
+}
+
+ins {
+  text-decoration: none;
+  background: var(--line);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+del { color: var(--quiet); }
+
+footer {
+  margin-top: var(--space-section);
+  padding-block: var(--space-6);
+  background: var(--panel);
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-6);
+}
+
+footer nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+footer .quiet { margin-left: auto; }
 
 tbody td {
   white-space: nowrap;
@@ -540,7 +608,9 @@ tbody td {
 
 .rules {
   max-width: var(--width-text);
+  margin: 0;
   padding-left: var(--space-4);
+  font-size: var(--text-lead);
 }
 
 .rules li {
@@ -552,7 +622,8 @@ tbody tr:first-child > * {
 }
 
 @media (max-width: 48rem) {
-  .finding { grid-template-columns: 1fr; }
+  .finding, .intro, .split { grid-template-columns: minmax(0, 1fr); }
+  footer .quiet { margin-left: 0; }
   header { grid-template-columns: 1fr; }
 }
 
@@ -560,7 +631,8 @@ tbody tr:first-child > * {
   :root { font-size: 1rem; }
   .dots { --row: var(--narrow); }
   .dot { padding: 1px; }
-  .switch button { padding: var(--space-3); }
+  .switch button { grid-template-columns: 1fr; padding: var(--space-3); }
+  .pair pre { font-size: 0.8125rem; } /* so a file path fits half the screen */
   .group .task { margin-left: 0; }
   .pair { gap: var(--space-3); }
   .task .pair { padding: var(--space-3); }
@@ -571,7 +643,7 @@ tbody tr:first-child > * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot, .ghost.shown, .switch button { transition: none; }
+  .dot, .ghost.shown, .switch button, .field { transition: none; }
 }
 
 @media (forced-colors: active) {

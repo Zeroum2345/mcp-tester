@@ -47,13 +47,15 @@ export function Margin({ model, repetitions }: { model: Model; repetitions: numb
   const reading = low > 0 ? "stays above zero" : high < 0 ? "stays below zero" : "includes zero";
 
   return (
-    <section>
-      <h3>The margin of error {reading}</h3>
+    <section className="split">
+      <div>
+        <h3>The margin of error {reading}</h3>
       <p className="lead">
         Would other tasks give the same answer? Each block draws {model.rows.length} of these tasks
         at random, with repeats, and marks their average change. The bar holds the middle 95%. A
         verdict needs the whole bar on one side of the dashed line.
       </p>
+      </div>
       <figure ref={figure}>
         <div
           key={plays}

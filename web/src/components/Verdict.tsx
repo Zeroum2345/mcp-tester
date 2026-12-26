@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Model, Result } from "../result";
 import { tokenChange } from "./Comparison";
 import { HEADLINES, points } from "./format";
@@ -8,10 +8,10 @@ export function Verdict(props: {
   model: Model;
   result: Result;
   id: string;
-  others: Model[];
+  onPick?: (model: Model) => void;
   children?: ReactNode;
 }) {
-  const { model, result, id, others, children } = props;
+  const { model, result, id, onPick, children } = props;
   return (
     <div className={`field ${model.verdict}`}>
       <div className="wrap">
@@ -24,20 +24,36 @@ export function Verdict(props: {
             <Explanation model={model} result={result} />
             {model.versions && <strong> {tokenChange(model.versions)}.</strong>}
           </p>
-          <p>
-            Model: <strong>{model.id}</strong>
-            {model.errors > 0 &&
-              `. ${model.errors} ${model.errors === 1 ? "call" : "calls"} still without an answer because the provider failed. Run the experiment again to fill the gap.`}
-            {others.map((other, i) => (
-              <Fragment key={i}>
-                <br />
-                Also tested:{" "}
-                <a href={`#m${i + 1}`}>
-                  {other.id}, {HEADLINES[other.verdict].toLowerCase()}
-                </a>
-              </Fragment>
-            ))}
-          </p>
+          <div>
+            {result.models.length > 1 ? (
+              <div className="models" role="group" aria-label="Model shown">
+                {result.models.map((each) => (
+                  <button
+                    key={each.id}
+                    type="button"
+                    aria-pressed={each === model}
+                    onClick={() => onPick?.(each)}
+                  >
+                    <strong>{each.id}</strong>
+                    <span>
+                      {HEADLINES[each.verdict]}
+                      {each.diff !== null && `, ${points(each.diff)} pts`}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p>
+                Model: <strong>{model.id}</strong>
+              </p>
+            )}
+            {model.errors > 0 && (
+              <p>
+                {model.errors} {model.errors === 1 ? "call" : "calls"} still without an answer
+                because the provider failed. Run the experiment again to fill the gap.
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>
