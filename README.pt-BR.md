@@ -14,6 +14,13 @@ No primeiro estudo, uma reescrita oficial usou cerca de 53% mais tokens, e o tes
 
 ![Antes e depois: as mesmas 80 tarefas com as descrições atuais e as novas. O veredito é inconclusivo, e a versão B usou 54% mais tokens.](docs/images/before-after.png)
 
+## O que este projeto mostra
+
+- **Avaliação de IA:** um experimento A/B pareado sobre o uso de ferramentas, com tarefas de ajuste e de teste separadas e intervalos de confiança por bootstrap.
+- **Python:** um programa de linha de comando com o SDK oficial de MCP e SQLite. Ele respeita limites de uso e continua de onde parou.
+- **Frontend:** uma página em React e TypeScript com design system próprio, responsiva e com modos claro e escuro.
+- **Qualidade:** testes com pytest e Playwright. O GitHub Actions confere a página em cada pull request e a publica.
+
 ## O diferencial
 
 Outras ferramentas medem quantas vezes o modelo chama a ferramenta certa. O toolverdict mede se a **sua mudança** fez diferença, e diz "inconclusivo" quando os dados não permitem afirmar.
@@ -166,9 +173,11 @@ Serve qualquer API compatível com a da OpenAI. Se ela precisar de chave, copie 
 - O intervalo trata as tarefas como uma amostra aleatória, e cada modelo a mais aumenta a chance de um veredito errado por acaso.
 - O programa já rodou no Windows e no Linux, com modelos reais ou simulados. O macOS e o Groq ainda não foram testados.
 
-## Decisões
+## Como construí com IA
 
-O arquivo [`docs/decisions.md`](docs/decisions.md), em inglês, registra cada decisão, as alternativas, o que a IA fez, o que uma pessoa decidiu e onde a IA errou. Pesquisa relacionada: [um estudo com 856 ferramentas de 103 servidores MCP](https://arxiv.org/abs/2602.14878) sobre problemas nas descrições.
+Eu defini a pergunta, as regras do experimento e as de segurança, escolhi entre as opções em cada etapa e aprovei as tarefas de teste antes de qualquer chamada de teste. O Claude Code pesquisou as opções, escreveu o código, os testes e as tarefas de teste, e propôs os designs.
+
+O arquivo [`docs/decisions.md`](docs/decisions.md), em inglês, registra cada decisão, as alternativas, quem fez o quê e onde a IA errou. Pesquisa relacionada: [um estudo com 856 ferramentas de 103 servidores MCP](https://arxiv.org/abs/2602.14878) sobre problemas nas descrições.
 
 ## Licença
 
