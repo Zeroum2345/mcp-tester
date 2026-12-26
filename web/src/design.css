@@ -1,0 +1,85 @@
+/* Only what the design page itself needs. The pieces it shows use style.css. */
+.field { transition: background-color var(--motion-reply); }
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+header .states { grid-column: 1 / -1; margin-bottom: var(--space-4); }
+.wrap > .states, .scale-list { margin-top: var(--space-6); }
+
+.states button {
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid currentColor;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.states button[aria-pressed="true"] {
+  color: var(--band-inconclusive);
+  background: var(--on-band);
+  border-color: var(--on-band);
+}
+
+.wrap > .states button[aria-pressed="true"] {
+  color: var(--page);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-6) var(--space-7);
+}
+
+.principles dt { font-size: var(--text-title); font-weight: 700; }
+
+.themes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--space-6);
+}
+
+.themes > div { background: var(--page); }
+
+.strip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.strip small { display: block; font-size: var(--text-small); }
+.strip b { font-variant-numeric: tabular-nums; }
+.strip i { display: inline-block; width: 1.5rem; height: 1.5rem; vertical-align: middle; }
+
+.scale-list > div {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-1) var(--space-5);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.scale-list dt small { display: block; color: var(--quiet); font-size: var(--text-small); }
+.scale-list dd { line-height: 1.15; }
+.scale-list i { display: block; height: 1.5rem; background: var(--same); }
+
+.empty { padding: var(--space-6); background: var(--panel); }
+
+@media (max-width: 40rem) {
+  .themes, .scale-list > div { grid-template-columns: minmax(0, 1fr); }
+  .empty { padding: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field { transition: none; }
+}
