@@ -193,6 +193,7 @@ def export(db, exp) -> dict:
                 changes.append({"where": f"{a['name']}, {name}", "a": old, "b": new})
     return {
         "experiment": exp.id,
+        "about": exp.config.about,
         "last_call": last_call,
         "repetitions": exp.config.repetitions,
         "test_tasks": sum(t.group == "test" for t in exp.tasks),

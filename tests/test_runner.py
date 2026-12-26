@@ -201,6 +201,7 @@ def test_export_has_every_test_task_and_no_tuning(exp, db, sent):
     assert result["simulated"] and result["verdict"] == "inconclusive"
     assert [r["id"] for r in result["rows"]] == ["find", "read", "thanks"]
     assert (data["test_tasks"], data["tuning_tasks"]) == (3, 1)
+    assert data["about"].startswith("A made-up issue tracker")
     assert "search_issues, query" in [c["where"] for c in data["changes"]]
     for row in result["rows"]:
         for v in "AB":

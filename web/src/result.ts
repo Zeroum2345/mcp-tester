@@ -43,6 +43,7 @@ export interface Model {
 
 export interface Result {
   experiment: string;
+  about: string;
   last_call: number;
   repetitions: number;
   test_tasks: number;

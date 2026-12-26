@@ -68,6 +68,7 @@ class ToolEdit(Strict):
 
 
 class Config(Strict):
+    about: str = ""  # what A and B are, in one or two sentences for the reader of the result
     system_prompt: str
     repetitions: int = Field(gt=0)
     temperature: float = Field(ge=0)

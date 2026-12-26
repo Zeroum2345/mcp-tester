@@ -1,5 +1,6 @@
 {
  "experiment": "f1109dc28251",
+ "about": "The official MCP filesystem server lets AI models work with files. Version A has the tool descriptions of release 1.0.0. Version B has the ones its maintainers rewrote for release 2.6.0.",
  "last_call": 1798314694.4110885,
  "repetitions": 3,
  "test_tasks": 80,

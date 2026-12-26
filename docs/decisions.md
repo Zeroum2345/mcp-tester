@@ -166,3 +166,16 @@ Marcus ran the frozen test group on Windows: 80 tasks, 3 repetitions, 480 calls 
 | Publish both results as they are | Add tasks, repetitions or models until a verdict appears | Repeating until it "works" would make the margin of error meaningless. |
 
 - **Where the AI got it wrong:** the 90% limit was checked on pilot 2, but the test tasks turned out easier for `qwen3:8b` (94.2% with A, against 85.4%). That left at most 5.8 points to gain, so this model could hardly show an improvement.
+
+## Stage 4: demo and README (2026-12-26)
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| The page opens with what A and B are, the change in tokens and a link to the other model | Leave them further down | With real data, a visitor could not tell what was tested, and the clearest finding came last. |
+| `about`, an optional text in `experiment.toml` | Write it in the page | The page serves any experiment. The text is not part of the experiment's identity, so the study keeps its id. |
+| The demo is the normal build, with the study's `result.json` | A separate demo | One page to maintain, with no server and no keys. |
+| README in English and Portuguese, with the same content | English only | Marcus planned both. Code, page and documents stay in English. |
+| A drawing of drawers with similar labels, as a still image | An interactive version | GitHub does not run scripts in a README. |
+| Cite the study of 856 tools without its percentages | Quote them | The session's network blocked the paper, and a search confirmed only its title and size. |
+
+- **Skills:** `hairline-create` made the drawers, and its automatic check approved the frame, both themes and the small size.

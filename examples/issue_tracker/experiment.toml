@@ -1,3 +1,4 @@
+about = "A made-up issue tracker with similar tools. Version A has vague descriptions, and version B has clearer ones."
 system_prompt = "You help a team manage the issues of a project. Use a tool only when the request needs one."
 repetitions = 3
 temperature = 0.7
