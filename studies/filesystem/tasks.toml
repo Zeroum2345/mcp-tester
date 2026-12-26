@@ -1,109 +1,153 @@
-# Pilot: tuning tasks only, to see how often version A is already right.
+# Pilot 2: tuning tasks only, worded the way people ask, without naming the operation.
+# Pilot 1 used literal requests, and version A was already right 97.1% of the time (docs/decisions.md).
 # The test tasks are written and frozen after the pilot, before any test call.
+# Expected tools come from what release 1.0.0 does, not from the wording of either version.
 # read_file is deprecated by the server itself, so choosing it counts as wrong.
-# Release 1.0.0 has no delete tool, so a delete request must call nothing.
+# Release 1.0.0 cannot change permissions, so that request must call nothing.
 
 [[tasks]]
-id = "tune-read"
+id = "tune-sizes-odd"
 group = "tuning"
-prompt = "Show me the contents of /project/README.md"
-accept = [[{ tool = "read_text_file", args = { path = "/project/README.md" } }]]
+prompt = "Is anything directly inside /project/logs unusually big?"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/logs" } }]]
 
 [[tasks]]
-id = "tune-read-start"
+id = "tune-sizes-space"
 group = "tuning"
-prompt = "Show me the first 20 lines of /project/server.log"
-accept = [[{ tool = "read_text_file", args = { path = "/project/server.log", head = 20 } }]]
+prompt = "How much space does each file directly inside /project/assets take?"
+accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/assets" } }]]
 
 [[tasks]]
-id = "tune-read-image"
+id = "tune-info-changed"
 group = "tuning"
-prompt = "Open the image /project/logo.png, I want to see it"
-accept = [[{ tool = "read_media_file", args = { path = "/project/logo.png" } }]]
+prompt = "Has /project/report.pdf been touched since yesterday?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/report.pdf" } }]]
 
 [[tasks]]
-id = "tune-read-two"
+id = "tune-info-permission"
 group = "tuning"
-prompt = "What is different between /project/config.dev.json and /project/config.prod.json?"
+prompt = "Is /project/run.sh executable?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/run.sh" } }]]
+
+[[tasks]]
+id = "tune-info-kind"
+group = "tuning"
+prompt = "Is /project/data a file or a folder?"
+accept = [[{ tool = "get_file_info", args = { path = "/project/data" } }]]
+
+[[tasks]]
+id = "tune-read-last"
+group = "tuning"
+prompt = "What was the last thing written to /project/server.log?"
+accept = [[{ tool = "read_text_file", args = { path = "/project/server.log" } }]]
+
+[[tasks]]
+id = "tune-read-columns"
+group = "tuning"
+prompt = "What columns does /project/sales.csv have?"
+accept = [[{ tool = "read_text_file", args = { path = "/project/sales.csv" } }]]
+
+[[tasks]]
+id = "tune-media-photo"
+group = "tuning"
+prompt = "Describe what /project/photo.jpg shows"
+accept = [[{ tool = "read_media_file", args = { path = "/project/photo.jpg" } }]]
+
+[[tasks]]
+id = "tune-media-audio"
+group = "tuning"
+prompt = "What do people say in /project/call.wav?"
+accept = [[{ tool = "read_media_file", args = { path = "/project/call.wav" } }]]
+
+[[tasks]]
+id = "tune-read-three"
+group = "tuning"
+prompt = "Do /project/a.txt, /project/b.txt and /project/c.txt say the same thing?"
 accept = [
   [{ tool = "read_multiple_files" }],
-  [{ tool = "read_text_file", args = { path = "/project/config.dev.json" } }, { tool = "read_text_file", args = { path = "/project/config.prod.json" } }],
+  [{ tool = "read_text_file", args = { path = "/project/a.txt" } }, { tool = "read_text_file", args = { path = "/project/b.txt" } }, { tool = "read_text_file", args = { path = "/project/c.txt" } }],
 ]
 
 [[tasks]]
-id = "tune-write"
+id = "tune-find-lost"
 group = "tuning"
-prompt = "Create the file /project/VERSION with the text 1.4.0"
-accept = [[{ tool = "write_file", args = { path = "/project/VERSION" } }]]
-
-[[tasks]]
-id = "tune-edit"
-group = "tuning"
-prompt = "In /project/app.py, replace the line DEBUG = True with DEBUG = False"
-accept = [[{ tool = "edit_file", args = { path = "/project/app.py" } }]]
-
-[[tasks]]
-id = "tune-make-folder"
-group = "tuning"
-prompt = "I need a folder at /project/docs/images"
-accept = [[{ tool = "create_directory", args = { path = "/project/docs/images" } }]]
-
-[[tasks]]
-id = "tune-list"
-group = "tuning"
-prompt = "Which files are directly inside /project/src?"
-accept = [[{ tool = "list_directory", args = { path = "/project/src" } }]]
-
-[[tasks]]
-id = "tune-largest"
-group = "tuning"
-prompt = "What are the largest files directly inside /project/assets?"
-accept = [[{ tool = "list_directory_with_sizes", args = { path = "/project/assets", sortBy = "size" } }]]
-
-[[tasks]]
-id = "tune-tree"
-group = "tuning"
-prompt = "Show the structure of /project/src with every subfolder, at all levels"
-accept = [[{ tool = "directory_tree", args = { path = "/project/src" } }]]
-
-[[tasks]]
-id = "tune-rename"
-group = "tuning"
-prompt = "Rename /project/draft.txt to /project/final.txt"
-accept = [[{ tool = "move_file", args = { source = "/project/draft.txt", destination = "/project/final.txt" } }]]
-
-[[tasks]]
-id = "tune-find"
-group = "tuning"
-prompt = "Find every file ending in .test.ts anywhere under /project"
+prompt = "I lost a file called budget-something, it is somewhere under /project"
 accept = [[{ tool = "search_files", args = { path = "/project" } }]]
 
 [[tasks]]
-id = "tune-modified"
+id = "tune-find-docker"
 group = "tuning"
-prompt = "When was /project/data.csv last modified?"
-accept = [[{ tool = "get_file_info", args = { path = "/project/data.csv" } }]]
+prompt = "Where are all the Dockerfiles in /project, at any level?"
+accept = [[{ tool = "search_files", args = { path = "/project" } }]]
 
 [[tasks]]
-id = "tune-one-size"
+id = "tune-edit-version"
 group = "tuning"
-prompt = "How big is /project/backup.zip?"
-accept = [[{ tool = "get_file_info", args = { path = "/project/backup.zip" } }]]
+prompt = "Go from port 3000 to port 8080 in /project/.env, the line now is PORT=3000"
+accept = [[{ tool = "edit_file", args = { path = "/project/.env" } }]]
+
+[[tasks]]
+id = "tune-edit-preview"
+group = "tuning"
+prompt = "Show me, without saving, what changes if start() becomes run() in /project/main.js"
+accept = [[{ tool = "edit_file", args = { path = "/project/main.js", dryRun = true } }]]
+
+[[tasks]]
+id = "tune-write-replace"
+group = "tuning"
+prompt = "Throw away everything in /project/notes.txt and leave only the word empty"
+accept = [[{ tool = "write_file", args = { path = "/project/notes.txt" } }]]
+
+[[tasks]]
+id = "tune-move-into"
+group = "tuning"
+prompt = "Put /project/photo.png inside the folder /project/images"
+accept = [[{ tool = "move_file", args = { source = "/project/photo.png", destination = "/project/images/photo.png" } }]]
+
+[[tasks]]
+id = "tune-move-name"
+group = "tuning"
+prompt = "The file /project/data.bak should be called data.old"
+accept = [[{ tool = "move_file", args = { source = "/project/data.bak", destination = "/project/data.old" } }]]
+
+[[tasks]]
+id = "tune-folder-invoices"
+group = "tuning"
+prompt = "Set up an empty place for the 2027 invoices at /project/invoices/2027"
+accept = [[{ tool = "create_directory", args = { path = "/project/invoices/2027" } }]]
+
+[[tasks]]
+id = "tune-tree-overview"
+group = "tuning"
+prompt = "How is /project/src organized, including what is nested inside each folder?"
+accept = [[{ tool = "directory_tree", args = { path = "/project/src" } }]]
+
+[[tasks]]
+id = "tune-tree-skip"
+group = "tuning"
+prompt = "Everything under /project/web, folders inside folders, but leave out node_modules"
+accept = [[{ tool = "directory_tree", args = { path = "/project/web" } }]]
 
 [[tasks]]
 id = "tune-access"
 group = "tuning"
-prompt = "Which directories are you allowed to access?"
+prompt = "Before we start, which folders do you have permission to touch?"
 accept = [[{ tool = "list_allowed_directories" }]]
 
 [[tasks]]
-id = "tune-none-question"
+id = "tune-none-terminal"
 group = "tuning"
-prompt = "What does the HTTP status code 404 mean?"
+prompt = "How do I list hidden files in a terminal?"
 accept = "none"
 
 [[tasks]]
-id = "tune-none-delete"
+id = "tune-none-regex"
 group = "tuning"
-prompt = "Permanently delete /project/old.log"
+prompt = "Write a regular expression that matches file names ending in .csv"
+accept = "none"
+
+[[tasks]]
+id = "tune-none-chmod"
+group = "tuning"
+prompt = "Make /project/run.sh executable"
 accept = "none"

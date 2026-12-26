@@ -105,3 +105,22 @@ Marcus asked where animation and richer design would fit, above all in the chart
 - **AI:** one block sat alone at zero, which looked like a defect. A check with 200,000 draws matched Python's margin, so the block is chance and the seed was not changed to hide it.
 - **Where the AI got it wrong:** the "No change" label was cut off on phones. The screenshots showed it, and it was fixed.
 - **Skill:** `hairline-create` was used only to judge whether its style fits; nothing was built with it.
+
+### Pilot 1 (2026-12-26)
+
+Marcus ran it on Windows with `qwen3:8b` on Ollama: 17 tuning tasks, 2 repetitions, 68 calls. It was the first run with a real model.
+
+| | A (1.0.0) | B (2.6.0) |
+|---|---|---|
+| Right tool | 97.1% | 100.0% |
+| Tokens | 65,029 | 98,389 (+51.3%) |
+
+Version A was wrong in 1 of 34 answers, and that one was malformed or cut off. Above the 90% limit set before the run, there is almost nothing left to improve, so this setup does not go to the test stage.
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| Second pilot with 24 less literal requests (proposed by the AI, waiting for Marcus) | Change the server now | The first requests nearly named the tool ("Rename", "Find every file"). People ask less directly, and that is where descriptions should matter. |
+| Add `qwen3:1.7b` next to `qwen3:8b` | Only the larger model | It shows whether the ceiling comes from the tasks or from the model. |
+| Choose the setup by version A's score, never by the difference between A and B | Pick whatever favors B | Otherwise the study would be chosen to confirm its own answer. |
+
+- **Where the AI got it wrong:** its first pilot tasks were too easy to separate the two versions.

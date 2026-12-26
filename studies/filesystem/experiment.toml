@@ -16,6 +16,12 @@ id = "qwen3:8b"
 base_url = "http://localhost:11434/v1"
 context_tokens = 8192
 
+# A smaller model, to see whether it leaves more room for improvement.
+[[models]]
+id = "qwen3:1.7b"
+base_url = "http://localhost:11434/v1"
+context_tokens = 8192
+
 # Uncomment to use Groq. Copy the limits from your own account page.
 # [[models]]
 # id = "openai/gpt-oss-20b"
