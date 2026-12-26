@@ -1,0 +1,104 @@
+[
+  {
+    "name": "search_issues",
+    "description": "Gets issues.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "list_issues",
+    "description": "Returns project issues.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "open",
+            "closed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "state"
+      ]
+    }
+  },
+  {
+    "name": "get_issue",
+    "description": "Gets issue data.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "number"
+      ]
+    }
+  },
+  {
+    "name": "add_comment",
+    "description": "Adds text to the issue.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "number",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "update_issue",
+    "description": "Updates the issue.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "number",
+        "title"
+      ]
+    }
+  },
+  {
+    "name": "close_issue",
+    "description": "Changes the issue state.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "number"
+      ]
+    }
+  }
+]

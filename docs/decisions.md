@@ -1,0 +1,33 @@
+# Decisions
+
+## Stage 1: command-line core (2026-12-26)
+
+| Decision | Alternatives | Reason |
+|---|---|---|
+| API last, after the study and the demo | API in stage 2 | The demo is static and the screen can read a JSON file. Cost: the project shows no FastAPI until then. |
+| At least 40 test tasks | 20 | In a simulation with no real difference, the verdict was wrong about 10% of the time with 20 tasks and 6% with 40. The target is 5%. |
+| Missing data always gives "inconclusive" | A verdict from complete tasks only | Avoids deciding halfway through a run, or with tasks missing from only one side. |
+| A malformed call (`tool_use_failed`) and a cut-off answer count as model mistakes | Treat them as provider failures | Retrying would hide a drop caused by the description. |
+| Tools are imported into `tools.json` | Read them from the server on every run | The study can be repeated without the server, and a run has no MCP connection, so it cannot call a tool. |
+| Version B changes only descriptions, of tools and of parameters | Allow schema changes | Otherwise the cause of a difference is unknown. |
+| Context size is required for each model | Use the default | Ollama uses 4k tokens under 24 GB of VRAM and truncates by default, which would hurt only the longer version. |
+| Temperature 0.7, with the seed equal to the repetition and shared by A and B | Temperature 0 | With 0 and a fixed seed, repetitions tend to be identical. |
+| Limits, prices and models are not part of the experiment's identity | Hash everything | Fixing a limit or adding a model does not repeat calls. |
+| Everything in the repository is in English | Portuguese messages and docs | Marcus asked for it before the first push. |
+
+**Minimum-task simulation:** 400 experiments per size, 3 repetitions, 70% base accuracy, 500 bootstrap resamples. These are estimates that depend on those assumptions. With a real 10-point improvement, 40 tasks detect it about 41% of the time and 80 tasks about 66%.
+
+**Dependencies:** `mcp` (official SDK), `httpx2` (calls to the models) and `pydantic` (file validation). The last two already come with `mcp`. `pytest` is for tests only.
+
+### Who did what
+
+- **Marcus:** defined what sets the project apart, the experiment rules and the security rules; turned on the mode that questions scope; approved the lean plan with the API last; asked for detailed documentation and for everything in English before the push.
+- **AI:** researched the documentation and the competitors, simulated the minimum number of tasks, proposed the changes above, and wrote the code, the tests, the example and the documents.
+- **Where the AI got it wrong:** the first plan had three tables and nine files; the review cut it to two tables and six files. On the first run, the progress counter flooded the output outside a terminal, which was fixed. The first version had its messages, example and documents in Portuguese and had to be translated.
+
+### Skills and agents
+
+- `grill-with-docs`: raised the questions that changed the minimum number of tasks and the handling of malformed calls.
+- `ponytail` (ultra): cut the plan and postponed the API.
+- `research-codebase`: produced the code documentation in `research/`.
+- Page-reading agents: helped with the SDK and the competitors; they could not open Groq, Ollama or arXiv, which the session's network blocked. Ollama's documentation was read on GitHub.

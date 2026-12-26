@@ -1,0 +1,20 @@
+[project]
+name = "toolverdict"
+version = "0.1.0"
+description = "Did your new MCP tool descriptions help, hurt, or can't you tell? A paired A/B experiment with a verdict."
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.4,<3",
+  "httpx2>=2.18,<3",
+  "pydantic>=2.14,<3",
+]
+
+[project.scripts]
+toolverdict = "toolverdict.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

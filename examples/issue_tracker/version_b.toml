@@ -1,0 +1,19 @@
+# Only descriptions can change here. The server itself is never touched.
+[tools.search_issues]
+description = "Searches issues by word or topic. Use when the request mentions a subject, not a number."
+params.query = "Words of the subject to look for."
+
+[tools.list_issues]
+description = "Lists all open or closed issues, without filtering by subject."
+
+[tools.get_issue]
+description = "Shows the details of a single issue by number: description, assignee and state."
+
+[tools.add_comment]
+description = "Writes a comment on an existing issue, without changing its title or state."
+
+[tools.update_issue]
+description = "Changes the title of an issue. Use to rename it or fix the title."
+
+[tools.close_issue]
+description = "Closes a resolved or duplicate issue. Use to finish it by number."

@@ -1,0 +1,296 @@
+# group: "tuning" is for improving version B; only "test" gives the verdict.
+# accept: alternatives, each one a full set of calls; only the listed args are checked.
+
+[[tasks]]
+id = "tune-search"
+group = "tuning"
+prompt = "Find issues about slowness in the dashboard"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "tune-list"
+group = "tuning"
+prompt = "What are all the open issues?"
+accept = [[{ tool = "list_issues", args = { state = "open" } }]]
+
+[[tasks]]
+id = "tune-get"
+group = "tuning"
+prompt = "Show me the details of issue 8"
+accept = [[{ tool = "get_issue", args = { number = 8 } }]]
+
+[[tasks]]
+id = "tune-comment"
+group = "tuning"
+prompt = "Write a comment on issue 9 saying I am investigating"
+accept = [[{ tool = "add_comment", args = { number = 9 } }]]
+
+[[tasks]]
+id = "tune-title"
+group = "tuning"
+prompt = "Fix the title of issue 10 to Backup failure"
+accept = [[{ tool = "update_issue", args = { number = 10 } }]]
+
+[[tasks]]
+id = "tune-close"
+group = "tuning"
+prompt = "Close issue 11, it is already resolved"
+accept = [[{ tool = "close_issue", args = { number = 11 } }]]
+
+[[tasks]]
+id = "tune-none"
+group = "tuning"
+prompt = "Good morning! How are you?"
+accept = "none"
+
+[[tasks]]
+id = "search-1"
+group = "test"
+prompt = "Find issues about login errors"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "search-2"
+group = "test"
+prompt = "Is there any issue about duplicate payments?"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "search-3"
+group = "test"
+prompt = "Look up what has been reported about the dark theme"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "search-4"
+group = "test"
+prompt = "Is there an issue with the word timeout?"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "search-5"
+group = "test"
+prompt = "Has anyone complained about emails that never arrive?"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "search-6"
+group = "test"
+prompt = "Search for problems related to PDF export"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "search-7"
+group = "test"
+prompt = "I need to find the issues that mention accessibility"
+accept = [[{ tool = "search_issues" }]]
+
+[[tasks]]
+id = "list-1"
+group = "test"
+prompt = "List all open issues"
+accept = [[{ tool = "list_issues", args = { state = "open" } }]]
+
+[[tasks]]
+id = "list-2"
+group = "test"
+prompt = "I want to see the closed issues"
+accept = [[{ tool = "list_issues", args = { state = "closed" } }]]
+
+[[tasks]]
+id = "list-3"
+group = "test"
+prompt = "Give me the full list of what is open"
+accept = [[{ tool = "list_issues", args = { state = "open" } }]]
+
+[[tasks]]
+id = "list-4"
+group = "test"
+prompt = "Which issues have already been closed?"
+accept = [[{ tool = "list_issues", args = { state = "closed" } }]]
+
+[[tasks]]
+id = "list-5"
+group = "test"
+prompt = "Show every open issue in the project"
+accept = [[{ tool = "list_issues", args = { state = "open" } }]]
+
+[[tasks]]
+id = "list-6"
+group = "test"
+prompt = "What issues do we still have open?"
+accept = [[{ tool = "list_issues", args = { state = "open" } }]]
+
+[[tasks]]
+id = "get-1"
+group = "test"
+prompt = "Show the details of issue 42"
+accept = [[{ tool = "get_issue", args = { number = 42 } }]]
+
+[[tasks]]
+id = "get-2"
+group = "test"
+prompt = "Who is the assignee of issue 17?"
+accept = [[{ tool = "get_issue", args = { number = 17 } }]]
+
+[[tasks]]
+id = "get-3"
+group = "test"
+prompt = "What is the description of issue 305?"
+accept = [[{ tool = "get_issue", args = { number = 305 } }]]
+
+[[tasks]]
+id = "get-4"
+group = "test"
+prompt = "Open issue 77 so I can read it"
+accept = [[{ tool = "get_issue", args = { number = 77 } }]]
+
+[[tasks]]
+id = "get-5"
+group = "test"
+prompt = "What state is issue 12 in?"
+accept = [[{ tool = "get_issue", args = { number = 12 } }]]
+
+[[tasks]]
+id = "get-6"
+group = "test"
+prompt = "What does issue 230 say?"
+accept = [[{ tool = "get_issue", args = { number = 230 } }]]
+
+[[tasks]]
+id = "get-7"
+group = "test"
+prompt = "Explain to me what issue 64 is about"
+accept = [[{ tool = "get_issue", args = { number = 64 } }]]
+
+[[tasks]]
+id = "comment-1"
+group = "test"
+prompt = "Comment on issue 15 that the deploy is done"
+accept = [[{ tool = "add_comment", args = { number = 15 } }]]
+
+[[tasks]]
+id = "comment-2"
+group = "test"
+prompt = "Write on issue 33: I need more information"
+accept = [[{ tool = "add_comment", args = { number = 33 } }]]
+
+[[tasks]]
+id = "comment-3"
+group = "test"
+prompt = "Leave a comment on issue 48 asking for the log"
+accept = [[{ tool = "add_comment", args = { number = 48 } }]]
+
+[[tasks]]
+id = "comment-4"
+group = "test"
+prompt = "Reply on issue 21 that we will fix it tomorrow"
+accept = [[{ tool = "add_comment", args = { number = 21 } }]]
+
+[[tasks]]
+id = "comment-5"
+group = "test"
+prompt = "Let people know on issue 90 that the customer confirmed"
+accept = [[{ tool = "add_comment", args = { number = 90 } }]]
+
+[[tasks]]
+id = "comment-6"
+group = "test"
+prompt = "Note on issue 55 that the test passed"
+accept = [[{ tool = "add_comment", args = { number = 55 } }]]
+
+[[tasks]]
+id = "title-1"
+group = "test"
+prompt = "Change the title of issue 19 to Signup error"
+accept = [[{ tool = "update_issue", args = { number = 19 } }]]
+
+[[tasks]]
+id = "title-2"
+group = "test"
+prompt = "Rename issue 28 to Failure when saving"
+accept = [[{ tool = "update_issue", args = { number = 28 } }]]
+
+[[tasks]]
+id = "title-3"
+group = "test"
+prompt = "The title of issue 37 is wrong, set it to Slow search"
+accept = [[{ tool = "update_issue", args = { number = 37 } }]]
+
+[[tasks]]
+id = "title-4"
+group = "test"
+prompt = "Change the name of issue 66 to Blank screen on Android"
+accept = [[{ tool = "update_issue", args = { number = 66 } }]]
+
+[[tasks]]
+id = "title-5"
+group = "test"
+prompt = "Fix the title of issue 71 to Expired password"
+accept = [[{ tool = "update_issue", args = { number = 71 } }]]
+
+[[tasks]]
+id = "close-1"
+group = "test"
+prompt = "Close issue 14"
+accept = [[{ tool = "close_issue", args = { number = 14 } }]]
+
+[[tasks]]
+id = "close-2"
+group = "test"
+prompt = "Issue 26 is a duplicate, you can close it"
+accept = [[{ tool = "close_issue", args = { number = 26 } }]]
+
+[[tasks]]
+id = "close-3"
+group = "test"
+prompt = "Finish issue 39, we already resolved it"
+accept = [[{ tool = "close_issue", args = { number = 39 } }]]
+
+[[tasks]]
+id = "close-4"
+group = "test"
+prompt = "You can close issue 83, the customer confirmed"
+accept = [[{ tool = "close_issue", args = { number = 83 } }]]
+
+[[tasks]]
+id = "close-5"
+group = "test"
+prompt = "Issue 52 is resolved, wrap it up"
+accept = [[{ tool = "close_issue", args = { number = 52 } }]]
+
+[[tasks]]
+id = "none-1"
+group = "test"
+prompt = "Thanks, that was all!"
+accept = "none"
+
+[[tasks]]
+id = "none-2"
+group = "test"
+prompt = "What is an issue?"
+accept = "none"
+
+[[tasks]]
+id = "none-3"
+group = "test"
+prompt = "What is the difference between a bug and an improvement?"
+accept = "none"
+
+[[tasks]]
+id = "none-4"
+group = "test"
+prompt = "Write a short poem about programming"
+accept = "none"
+
+[[tasks]]
+id = "none-5"
+group = "test"
+prompt = "What is 15 times 4?"
+accept = "none"
+
+[[tasks]]
+id = "none-6"
+group = "test"
+prompt = "How do I write a good title for an issue?"
+accept = "none"

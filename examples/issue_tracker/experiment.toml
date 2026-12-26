@@ -1,0 +1,32 @@
+system_prompt = "You help a team manage the issues of a project. Use a tool only when the request needs one."
+repetitions = 3
+temperature = 0.7
+max_output_tokens = 1024
+
+# "command" starts a program on this machine: only use a server you trust.
+# For an HTTP server, use: url = "http://localhost:8000/mcp"
+[server]
+command = "python"
+args = ["server.py"]
+
+[[models]]
+id = "simulated"
+base_url = "fake"
+context_tokens = 8192
+
+# Real models: uncomment one. Copy the limits from your own Groq account page.
+# [[models]]
+# id = "openai/gpt-oss-20b"
+# base_url = "https://api.groq.com/openai/v1"
+# api_key_env = "GROQ_API_KEY"
+# context_tokens = 131072
+# requests_per_minute = 10
+# requests_per_day = 100
+# tokens_per_minute = 8000
+# tokens_per_day = 200000
+
+# Ollama: context_tokens must match OLLAMA_CONTEXT_LENGTH (the default is only 4096 under 24 GB).
+# [[models]]
+# id = "qwen3:8b"
+# base_url = "http://localhost:11434/v1"
+# context_tokens = 8192
